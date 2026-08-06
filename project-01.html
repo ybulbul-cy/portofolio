@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project 01 — Enterprise Dual-Stack Network | Yahia</title>
+  <meta name="description" content="Enterprise-grade dual-stack (IPv4/IPv6) network with hierarchical three-tier architecture, OSPFv2/OSPFv3, HSRP redundancy, and full security hardening." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#060807" />
+  <link rel="canonical" href="https://ybulbul-cy.github.io/Portfolio/project-01.html" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- Retro CRT-terminal type system: Press Start 2P (display/accents, used sparingly
+       due to density) + VT323 (body/UI — a readable pixel-terminal monospace) -->
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet" />
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23050705'/%3E%3Ctext x='16' y='22' font-family='monospace' font-weight='700' font-size='15' fill='%2339FF6A' text-anchor='middle'%3EY%3C/text%3E%3C/svg%3E" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header" data-header>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="index.html#hero" class="nav__logo" data-magnetic aria-label="Home">YH</a>
+      <div class="nav__right">
+        <button class="icon-btn icon-btn--music" data-music-toggle aria-pressed="false" aria-label="Toggle background music">
+          <span aria-hidden="true" data-music-icon>♪</span>
+          <canvas class="music-viz" data-music-viz width="28" height="16" aria-hidden="true"></canvas>
+        </button>
+        <button class="nav__toggle" aria-expanded="false" aria-controls="nav-menu" data-nav-toggle>
+          <span class="sr-only">Open menu</span>
+        </button>
+      </div>
+      <ul class="nav__menu" id="nav-menu" data-nav-menu>
+        <li><a href="index.html#projects">All projects</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <audio data-bg-audio loop preload="none" crossorigin="anonymous">
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg" />
+  </audio>
+
+  <main id="main">
+
+    <!-- ============ PROJECT HERO ============ -->
+    <section id="hero" class="hero project-hero" aria-label="Project introduction">
+      <canvas class="hero__canvas" data-particle-canvas aria-hidden="true"></canvas>
+      <div class="hero__content" data-parallax>
+        <a href="index.html#projects" class="back-link" data-magnetic>&larr; All projects</a>
+        <p class="hero__eyebrow">Project 01 — Networking</p>
+        <h1 class="project-hero__title">Enterprise Dual-Stack Network &amp; High-Availability Core Architecture</h1>
+        <p class="hero__intro">
+          A fully redundant, dual-stack (IPv4/IPv6) enterprise network built on a
+          hierarchical three-tier model — designed, addressed, and hardened end to end
+          in Cisco Packet Tracer.
+        </p>
+        <ul class="project-meta" aria-label="Project details">
+          <li><span>Tool</span>Cisco Packet Tracer</li>
+          <li><span>Scope</span>26 VLANs · 4 core routers · 6 L3 switches</li>
+          <li><span>Focus</span>Routing, redundancy, dual-stack, security</li>
+        </ul>
+        <a href="assets/project-01.pkt" class="link project-download" data-magnetic download>Download .pkt file ↓</a>
+      </div>
+    </section>
+
+    <!-- ============ TOPOLOGY ============ -->
+    <section class="project-section" aria-labelledby="topology-img-heading">
+      <div class="section-inner">
+        <p class="section-eyebrow" data-reveal>Topology</p>
+        <h2 id="topology-img-heading" class="section-heading" data-reveal>Network Diagram</h2>
+        <figure class="project-figure" data-reveal>
+          <img src="assets/topology-01.png" alt="Full network topology showing core routers, distribution switches, access-layer switches, and VLANs 11-16 and 21-26 across two sites" loading="lazy" />
+          <figcaption>Full mesh core (R1–R4) with dual distribution switches per site (SW1/SW12, SW2/SW22) feeding VLANs 11–16 and 21–26.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ OVERVIEW SECTIONS ============ -->
+    <section class="project-section" aria-labelledby="s1-heading">
+      <div class="section-inner">
+        <p class="section-eyebrow" data-reveal>01</p>
+        <h2 id="s1-heading" class="section-heading" data-reveal>Topology &amp; Design</h2>
+        <div class="project-prose" data-reveal>
+          <ul>
+            <li><strong>Topology:</strong> Hierarchical model — Core, Distribution, and Access layers.</li>
+            <li><strong>Redundancy:</strong> Full-mesh / highly redundant links between core routers and distribution switches to eliminate single points of failure.</li>
+            <li><strong>Protocol support:</strong> Fully dual-stack — IPv4 and IPv6 natively supported across every node simultaneously.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="project-section" aria-labelledby="s2-heading">
+      <div class="section-inner">
+        <p class="section-eyebrow" data-reveal>02</p>
+        <h2 id="s2-heading" class="section-heading" data-reveal>IP Addressing Design</h2>
+        <div class="project-prose" data-reveal>
+          <p><strong>IPv4 scheme</strong></p>
+          <ul>
+            <li>Between routers: <code>10.0.xx.y</code> (xx = connected device pair; y=1 lower device ID, y=2 higher).</li>
+            <li>Between routers &amp; switches: <code>10.0.yyx.z</code> (yy = switch ID, x = router ID, z = device type: 1 router, 2 switch).</li>
+            <li>User VLANs (11–16 &amp; 21–26): <code>192.168.xx.y</code>, y assigned via DHCP.</li>
+          </ul>
+          <p><strong>IPv6 scheme</strong></p>
+          <ul>
+            <li>Core devices: <code>2001:xx::y/126</code> — structured to conserve IP space.</li>
+            <li>User VLANs: <code>2002:xx::/64</code> — standard LAN prefix length.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="project-section" aria-labelledby="s3-heading">
+      <div class="section-inner">
+        <p class="section-eyebrow" data-reveal>03</p>
+        <h2 id="s3-heading" class="section-heading" data-reveal>Subnetting, VLSM &amp; Prefix Allocation</h2>
+        <div class="project-prose" data-reveal>
+          <p><strong>IPv4</strong></p>
+          <ul>
+            <li>Core links: <code>/30</code> (255.255.255.252) — exactly 2 usable IPs for point-to-point links.</li>
+            <li>LAN/user networks: <code>/24</code> (255.255.255.0) — 254 usable IPs per VLAN.</li>
+          </ul>
+          <p><strong>IPv6</strong></p>
+          <ul>
+            <li>Core links: <code>/126</code> — Cisco best practice for point-to-point IPv6, preventing neighbor exhaustion attacks.</li>
+            <li>LAN/user networks: <code>/64</code> — universal IPv6 LAN standard, supporting SLAAC/NDP.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="project-section" aria-labelledby="s4-heading">
+      <div class="section-inner">
+        <p class="section-eyebrow" data-reveal>04</p>
+        <h2 id="s4-heading" class="section-heading" data-reveal>Cabling &amp; Serial Interfaces</h2>
+        <div class="project-prose" data-reveal>
+          <ul>
+            <li>Crossover cables between like devices (router-to-router, switch-to-switch).</li>
+            <li>Straight-through cables between unlike devices (router-to-switch, switch-to-PC).</li>
+            <li>R1 is DCE to R2 and R3 (clock rate 4000000); R2 and R3 are DTE.</li>
+            <li>R2 is DCE to R4; R4 is DTE.</li>
+            <li>R4 is DCE to R3 (clock rate 4000000); R3 is DTE.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="project-section" aria-labelledby="s5-heading">
+      <div class="section-inner">
+        <p class="section-eyebrow" data-reveal>05</p>
+        <h2 id="s5-heading" class="section-heading" data-reveal>Layer 2 — Switching</h2>
+        <div class="project-prose" data-reveal>
+          <ul>
+            <li><strong>VLANs &amp; trunking:</strong> Access VLANs 11–16 and 21–26, with 802.1Q trunk links carrying multi-VLAN traffic across the backbone.</li>
+            <li><strong>STP:</strong> Distribution switches configured as root primary/secondary to load-balance traffic and prevent Layer 2 loops.</li>
+            <li><strong>PortFast:</strong> Enabled on access-layer edge ports (with <code>switchport mode access</code>) so PCs skip STP delay and avoid DHCP timeout issues.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="project-section" aria-labelledby="s6-heading">
+      <div class="section-inner">
+        <p class="section-eyebrow" data-reveal>06</p>
+        <h2 id="s6-heading" class="section-heading" data-reveal>Layer 3 — Routing &amp; High Availability</h2>
+        <div class="project-prose" data-reveal>
+          <ul>
+            <li><strong>OSPFv2</strong> (Process 1, Area 0) on all routers and Layer 3 switches for IPv4.</li>
+            <li><strong>OSPFv3</strong> (Process 1, Area 0) configured per-interface for IPv6, using existing IPv4 addresses as the mandatory 32-bit Router-ID.</li>
+            <li><strong>HSRP (IPv4):</strong> Priority 110 active / 90 standby with preempt on distribution switches.</li>
+            <li><strong>HSRPv2 (IPv6):</strong> <code>standby ipv6 autoconfig</code> dynamically generates link-local (FE80::) gateways — no manual gateway IPs needed.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="project-section" aria-labelledby="s7-heading">
+      <div class="section-inner">
+        <p class="section-eyebrow" data-reveal>07</p>
+        <h2 id="s7-heading" class="section-heading" data-reveal>Network Services — DHCP</h2>
+        <div class="project-prose" data-reveal>
+          <ul>
+            <li><strong>DHCPv4:</strong> Distribution switches act as DHCP servers; <code>ip dhcp excluded-address</code> reserves the first 10 IPs for gateways/static infrastructure — resolved a <code>%DHCPD-4-PING_CONFLICT</code> error.</li>
+            <li><strong>DHCPv6 (stateful):</strong> IPv6 DHCP pools (domain: <code>YAAB.com</code>); <code>ipv6 nd managed-config-flag</code> applied to SVIs so PCs pull addresses from the DHCPv6 server instead of EUI-64; pools explicitly bound via <code>ipv6 dhcp server</code>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="project-section" aria-labelledby="s8-heading">
+      <div class="section-inner">
+        <p class="section-eyebrow" data-reveal>08</p>
+        <h2 id="s8-heading" class="section-heading" data-reveal>Security &amp; Device Access</h2>
+        <div class="project-prose" data-reveal>
+          <ul>
+            <li>Privileged mode secured with <code>enable secret</code> (MD5, Type 5 encryption).</li>
+            <li>SSH enabled, Telnet disabled, for secure remote management (RSA 1024-bit key).</li>
+            <li>Local authentication database, privilege level 15.</li>
+            <li>Custom ASCII-art MOTD banner warning unauthorized users before login.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="project-section" aria-labelledby="s9-heading">
+      <div class="section-inner">
+        <p class="section-eyebrow" data-reveal>09</p>
+        <h2 id="s9-heading" class="section-heading" data-reveal>Testing &amp; Validation</h2>
+        <div class="project-prose" data-reveal>
+          <ul>
+            <li>Fixed an HSRP group mismatch on a distribution switch (<code>standby 24 preempt</code> corrected to <code>standby 23 preempt</code>).</li>
+            <li>Resolved IPv6 end-to-end ping timeouts by setting PC network config to Automatic, enabling proper stateful IPv6 addressing and NDP Router Advertisement.</li>
+            <li>Validated full dual-stack connectivity — successful PDU pings and cross-network routing across the entire domain.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="project-back-cta section-inner" data-reveal>
+      <a href="index.html#projects" class="btn btn--ghost" data-magnetic>&larr; Back to all projects</a>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="section-inner site-footer__inner">
+      <p class="site-footer__copy">© <span data-current-year>2026</span> Yahia. All rights reserved.</p>
+      <a href="index.html#hero" class="site-footer__top">Back to top</a>
+    </div>
+  </footer>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
