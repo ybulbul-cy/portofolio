@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Switching &amp; routing — Dual-stack network — Yahia Bulbul</title>
+<meta name="description" content="Layer 2 that can’t loop, layer 3 that can’t lose its gateway.">
+<link rel="canonical" href="https://ybulbul-cy.github.io/portofolio/work/dual-stack-network/switching-routing/">
+<meta name="theme-color" content="#d8d6cf">
+<meta name="color-scheme" content="light">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Yahia Bulbul">
+<meta property="og:title" content="Switching &amp; routing — Dual-stack network — Yahia Bulbul">
+<meta property="og:description" content="Layer 2 that can’t loop, layer 3 that can’t lose its gateway.">
+<meta property="og:url" content="https://ybulbul-cy.github.io/portofolio/work/dual-stack-network/switching-routing/">
+<meta property="og:image" content="https://ybulbul-cy.github.io/portofolio/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Switching &amp; routing — Dual-stack network — Yahia Bulbul">
+<meta name="twitter:description" content="Layer 2 that can’t loop, layer 3 that can’t lose its gateway.">
+<meta name="twitter:image" content="https://ybulbul-cy.github.io/portofolio/assets/img/og.jpg">
+<link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../../assets/fonts/antonio.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/css/site.css?v=e3c51692">
+<script>document.documentElement.classList.add('js')</script>
+<script defer src="../../../assets/js/site.js?v=63c79029"></script>
+</head>
+<body class="page-case">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" data-theme="light">
+  <div class="wrap">
+    <a class="brand brand-inner" href="../../../" aria-label="Yahia Bulbul, home"><span class="brand-dot" aria-hidden="true"></span><span class="brand-name">Yahia Bulbul</span></a>
+    <a class="back-pill" href="../../../"><span class="back-ico"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M14 8H3M7 4L3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Back to <span class="back-label-long">the </span>portfolio</span></a>
+    <span class="header-spacer"></span>
+    <p class="header-clock">Gaza <time data-clock>--:--</time></p>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu <span class="menu-icon" aria-hidden="true"></span></button>
+  </div>
+</header>
+<div class="menu" id="menu" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Site menu">
+  <div class="menu-top"><div class="wrap">
+    <a class="brand" href="../../../"><span class="brand-dot" aria-hidden="true"></span>Yahia Bulbul</a>
+    <button class="menu-close" type="button">Close</button>
+  </div></div>
+  <div class="menu-body"><div class="wrap">
+    <nav aria-label="Main"><ul class="menu-primary">
+      <li><a href="../../../"><span>Home</span></a></li><li><a href="../../../work/"><span>Work</span></a></li><li><a href="../../../about/"><span>About</span></a></li><li><a href="../../../academics/"><span>Academics</span></a></li><li><a href="../../../lab/"><span>Lab notebook</span></a></li><li><a href="../../../#contact"><span>Contact</span></a></li>
+    </ul></nav>
+    <div class="menu-cases">
+      <h2>Case files</h2>
+      <ul><li style="--i:0"><a href="../../../work/lacasa-mall/"><span>LACASA MALL</span><span>Commerce platform</span></a></li><li style="--i:1"><a href="../../../work/netrix-chronos/"><span>NETRIX CHRONOS</span><span>Network security</span></a></li><li style="--i:2"><a href="../../../work/dual-stack-network/"><span>Dual-stack network</span><span>Network design</span></a></li><li style="--i:3"><a href="../../../work/aerion/"><span>AERION</span><span>Enterprise system</span></a></li><li style="--i:4"><a href="../../../work/netrix/"><span>NETRIX</span><span>Network platform</span></a></li><li style="--i:5"><a href="../../../work/shelves/"><span>Shelves</span><span>Operations app</span></a></li><li style="--i:6"><a href="../../../work/metras/"><span>METRAS</span><span>Threat intelligence</span></a></li><li style="--i:7"><a href="../../../work/laravel-on-android/"><span>Laravel on a phone</span><span>Lab</span></a></li><li style="--i:8"><a href="../../../work/cyber-history-films/"><span>Cyber-history films</span><span>Documentary series</span></a></li><li style="--i:9"><a href="../../../work/sql-injection-explainers/"><span>SQL injection, explained</span><span>Explainer videos</span></a></li></ul>
+    </div>
+  </div></div>
+  <div class="menu-foot"><div class="wrap">
+    <span>Gaza, Palestine</span>
+    <span><a class="link" href="mailto:ybulbul@smail.ucas.edu.ps">ybulbul@smail.ucas.edu.ps</a></span>
+    <span><a class="link" href="https://www.linkedin.com/in/yahia-bulbul-cy/">LinkedIn</a> &nbsp; <a class="link" href="https://github.com/ybulbul-cy">GitHub</a></span>
+  </div></div>
+</div>
+<main id="main">
+<div class="reading-bar" aria-hidden="true"></div>
+<header class="case-hero no-cover" data-header-theme="dark">
+  <div class="wrap">
+    <nav class="crumbs js-fade" aria-label="Breadcrumb"><a href="../../../">Portfolio</a><span class="sep">/</span><a href="../../../work/">Work</a><span class="sep">/</span><a href="../../../work/dual-stack-network/">Dual-stack network</a></nav>
+    <div class="case-top"><div><p class="case-sub js-fade"><a class="link" href="../../../work/dual-stack-network/">Dual-stack network</a></p><h1 class="case-title display is-long"><span class="reveal-line" style="--i:0"><span>Switching &amp; routing</span></span></h1></div><div><span class="stamp" aria-label="Status: Complete">Complete</span></div></div>
+       <p class="case-summary js-fade" style="--i:2">Layer 2 that can’t loop, layer 3 that can’t lose its gateway.</p>
+    
+  </div>
+</header>
+<div class="case-body"><div class="wrap">
+<section class="case-sec">
+    <h2 class="case-sec-title display" data-reveal><span class="reveal-line"><span>Layer 2</span></span></h2>
+    <div class="case-sec-body prose"><dl class="b-defs"><div><dt>VLANs &amp; trunking</dt><dd>Access VLANs 11–16 and 21–26; 802.1Q trunks carry them across the backbone.</dd></div><div><dt>Spanning Tree</dt><dd>Distribution switches set as root primary and secondary to balance traffic and prevent loops.</dd></div><div><dt>PortFast</dt><dd>On access edge ports (<code>switchport mode access</code>), so PCs skip the STP delay and DHCP doesn’t time out.</dd></div></dl></div>
+  </section>
+<section class="case-sec">
+    <h2 class="case-sec-title display" data-reveal><span class="reveal-line"><span>Layer 3 &amp; high availability</span></span></h2>
+    <div class="case-sec-body prose"><dl class="b-defs"><div><dt>OSPFv2</dt><dd>Process 1, area 0, on every router and layer-3 switch.</dd></div><div><dt>OSPFv3</dt><dd>Process 1, area 0, enabled per interface; the IPv4 addresses double as the required 32-bit router IDs.</dd></div><div><dt>HSRP (IPv4)</dt><dd>Priority 110 active and 90 standby, with preempt, on the distribution switches.</dd></div><div><dt>HSRPv2 (IPv6)</dt><dd><code>standby ipv6 autoconfig</code> generates link-local (FE80::) gateways, so no gateway addresses are typed by hand.</dd></div></dl></div>
+  </section>
+<section class="case-sec">
+    <h2 class="case-sec-title display" data-reveal><span class="reveal-line"><span>Cabling &amp; serial links</span></span></h2>
+    <div class="case-sec-body prose"><ul class="b-list"><li>Crossover cables between like devices: router to router, switch to switch.</li><li>Straight-through cables between unlike devices: router to switch, switch to PC.</li><li>R1 is DCE to R2 and R3 (clock rate 4000000); R2 and R3 are DTE.</li><li>R2 is DCE to R4; R4 is DTE.</li><li>R4 is DCE to R3 (clock rate 4000000); R3 is DTE.</li></ul></div>
+  </section>
+</div></div>
+<section class="case-next" aria-label="Keep reading"><div class="wrap case-next-grid">
+  <a class="next-link" href="../../../work/dual-stack-network/services-security/"><span class="k">Next in Dual-stack network</span><span class="t display"><span>Services, security &amp; testing</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+  <a class="btn btn-ghost" href="../../../"><span>Back to portfolio</span><span class="btn-arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+</div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <p class="foot-about">Cybersecurity Engineering student at UCAS in Gaza, on the DevSecOps track. Every project here has a case file — what it is, what I did, and where it stands.</p>
+      <nav aria-label="Footer"><h2>Site</h2><ul>
+        <li><a href="../../../">Home</a></li>
+        <li><a href="../../../work/">Work</a></li>
+        <li><a href="../../../about/">About</a></li>
+        <li><a href="../../../academics/">Academics</a></li>
+        <li><a href="../../../lab/">Lab notebook</a></li>
+        <li><a href="../../../colophon/">Colophon</a></li>
+      </ul></nav>
+      <div><h2>Elsewhere</h2><ul>
+        <li><a href="mailto:ybulbul@smail.ucas.edu.ps">Email</a></li>
+        <li><a href="https://www.linkedin.com/in/yahia-bulbul-cy/">LinkedIn</a></li>
+        <li><a href="https://github.com/ybulbul-cy">GitHub</a></li>
+        
+        
+      </ul></div>
+      <a class="to-top" href="#main">Back to top <span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+    </div>
+  </div>
+  <div class="wrap"><p class="foot-mark display" aria-hidden="true">Yahia Bulbul</p></div>
+  <div class="wrap"><div class="foot-base"><span>© <span data-year>2026</span> Yahia Bulbul. Gaza, Palestine.</span><span><a href="../../../colophon/">How this site is made</a></span></div></div>
+</footer>
+<nav class="dock" aria-label="Dual-stack network pages"><div class="dock-inner"><a class="dock-home" href="../../../"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M14 8H3M7 4L3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Portfolio</span></a><span class="dock-sep" aria-hidden="true"></span><a href="../../../work/dual-stack-network/">Overview</a><a href="../../../work/dual-stack-network/addressing/">Addressing</a><a href="../../../work/dual-stack-network/switching-routing/" aria-current="page">Switching &amp; routing</a><a href="../../../work/dual-stack-network/services-security/">Services &amp; testing</a></div></nav>
+</body>
+</html>

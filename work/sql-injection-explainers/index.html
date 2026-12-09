@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SQL injection, explained — case file — Yahia Bulbul</title>
+<meta name="description" content="Two short Arabic explainers on SQL injection, in two very different styles: pixel art drawn with code, and flat vector animation.">
+<link rel="canonical" href="https://ybulbul-cy.github.io/portofolio/work/sql-injection-explainers/">
+<meta name="theme-color" content="#d8d6cf">
+<meta name="color-scheme" content="light">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Yahia Bulbul">
+<meta property="og:title" content="SQL injection, explained — case file — Yahia Bulbul">
+<meta property="og:description" content="Two short Arabic explainers on SQL injection, in two very different styles: pixel art drawn with code, and flat vector animation.">
+<meta property="og:url" content="https://ybulbul-cy.github.io/portofolio/work/sql-injection-explainers/">
+<meta property="og:image" content="https://ybulbul-cy.github.io/portofolio/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SQL injection, explained — case file — Yahia Bulbul">
+<meta name="twitter:description" content="Two short Arabic explainers on SQL injection, in two very different styles: pixel art drawn with code, and flat vector animation.">
+<meta name="twitter:image" content="https://ybulbul-cy.github.io/portofolio/assets/img/og.jpg">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/antonio.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=e3c51692">
+<script>document.documentElement.classList.add('js')</script>
+<script defer src="../../assets/js/site.js?v=63c79029"></script>
+</head>
+<body class="page-case">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" data-theme="light">
+  <div class="wrap">
+    <a class="brand brand-inner" href="../../" aria-label="Yahia Bulbul, home"><span class="brand-dot" aria-hidden="true"></span><span class="brand-name">Yahia Bulbul</span></a>
+    <a class="back-pill" href="../../"><span class="back-ico"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M14 8H3M7 4L3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Back to <span class="back-label-long">the </span>portfolio</span></a>
+    <span class="header-spacer"></span>
+    <p class="header-clock">Gaza <time data-clock>--:--</time></p>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu <span class="menu-icon" aria-hidden="true"></span></button>
+  </div>
+</header>
+<div class="menu" id="menu" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Site menu">
+  <div class="menu-top"><div class="wrap">
+    <a class="brand" href="../../"><span class="brand-dot" aria-hidden="true"></span>Yahia Bulbul</a>
+    <button class="menu-close" type="button">Close</button>
+  </div></div>
+  <div class="menu-body"><div class="wrap">
+    <nav aria-label="Main"><ul class="menu-primary">
+      <li><a href="../../"><span>Home</span></a></li><li><a href="../../work/"><span>Work</span></a></li><li><a href="../../about/"><span>About</span></a></li><li><a href="../../academics/"><span>Academics</span></a></li><li><a href="../../lab/"><span>Lab notebook</span></a></li><li><a href="../../#contact"><span>Contact</span></a></li>
+    </ul></nav>
+    <div class="menu-cases">
+      <h2>Case files</h2>
+      <ul><li style="--i:0"><a href="../../work/lacasa-mall/"><span>LACASA MALL</span><span>Commerce platform</span></a></li><li style="--i:1"><a href="../../work/netrix-chronos/"><span>NETRIX CHRONOS</span><span>Network security</span></a></li><li style="--i:2"><a href="../../work/dual-stack-network/"><span>Dual-stack network</span><span>Network design</span></a></li><li style="--i:3"><a href="../../work/aerion/"><span>AERION</span><span>Enterprise system</span></a></li><li style="--i:4"><a href="../../work/netrix/"><span>NETRIX</span><span>Network platform</span></a></li><li style="--i:5"><a href="../../work/shelves/"><span>Shelves</span><span>Operations app</span></a></li><li style="--i:6"><a href="../../work/metras/"><span>METRAS</span><span>Threat intelligence</span></a></li><li style="--i:7"><a href="../../work/laravel-on-android/"><span>Laravel on a phone</span><span>Lab</span></a></li><li style="--i:8"><a href="../../work/cyber-history-films/"><span>Cyber-history films</span><span>Documentary series</span></a></li><li style="--i:9"><a href="../../work/sql-injection-explainers/"><span>SQL injection, explained</span><span>Explainer videos</span></a></li></ul>
+    </div>
+  </div></div>
+  <div class="menu-foot"><div class="wrap">
+    <span>Gaza, Palestine</span>
+    <span><a class="link" href="mailto:ybulbul@smail.ucas.edu.ps">ybulbul@smail.ucas.edu.ps</a></span>
+    <span><a class="link" href="https://www.linkedin.com/in/yahia-bulbul-cy/">LinkedIn</a> &nbsp; <a class="link" href="https://github.com/ybulbul-cy">GitHub</a></span>
+  </div></div>
+</div>
+<main id="main">
+<div class="reading-bar" aria-hidden="true"></div>
+<header class="case-hero has-cover" data-header-theme="dark">
+  <div class="wrap">
+    <nav class="crumbs js-fade" aria-label="Breadcrumb"><a href="../../">Portfolio</a><span class="sep">/</span><a href="../../work/">Work</a></nav>
+    <div class="case-top"><div><h1 class="case-title display is-long"><span class="reveal-line" style="--i:0"><span>SQL INJECTION, EXPLAINED</span></span></h1></div><div><span class="stamp" aria-label="Status: Produced">Produced</span></div></div>
+       <p class="case-summary js-fade" style="--i:2">Two short Arabic explainers on SQL injection, in two very different styles: pixel art drawn with code, and flat vector animation.</p>
+       <dl class="case-meta js-fade" style="--i:3"><div><dt>Role</dt><dd>Creator</dd></div><div><dt>Timeline</dt><dd>2026</dd></div><div><dt>Tools</dt><dd>Python and Pillow (pixel-art film)</dd></div><div><dt>Status</dt><dd>Produced</dd></div></dl>
+    <div class="case-cover"><div class="cover" style="view-transition-name: cover-sql-injection-explainers"><svg class="art" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration: a pixel-art login form with a SQL injection payload in the username field" xmlns="http://www.w3.org/2000/svg"><rect width="1600" height="1000" fill="#241f3d"/>
+  <rect x="560" y="60" width="480" height="880" rx="34" fill="#15122a"/>
+  <rect x="560" y="60" width="480" height="880" rx="34" fill="none" stroke="#3b2f5c" stroke-width="6"/>
+  <rect x="600" y="100" width="10" height="10" fill="#3b2f5c"/><rect x="673" y="231" width="10" height="10" fill="#3b2f5c"/><rect x="746" y="362" width="10" height="10" fill="#3b2f5c"/><rect x="819" y="493" width="10" height="10" fill="#3b2f5c"/><rect x="892" y="624" width="10" height="10" fill="#3b2f5c"/><rect x="965" y="755" width="10" height="10" fill="#3b2f5c"/><rect x="638" y="106" width="10" height="10" fill="#3b2f5c"/><rect x="711" y="237" width="10" height="10" fill="#3b2f5c"/><rect x="784" y="368" width="10" height="10" fill="#3b2f5c"/><rect x="857" y="499" width="10" height="10" fill="#3b2f5c"/><rect x="930" y="630" width="10" height="10" fill="#3b2f5c"/><rect x="603" y="761" width="10" height="10" fill="#3b2f5c"/><rect x="676" y="112" width="10" height="10" fill="#3b2f5c"/><rect x="749" y="243" width="10" height="10" fill="#3b2f5c"/><rect x="822" y="374" width="10" height="10" fill="#3b2f5c"/><rect x="895" y="505" width="10" height="10" fill="#3b2f5c"/><rect x="968" y="636" width="10" height="10" fill="#3b2f5c"/><rect x="641" y="767" width="10" height="10" fill="#3b2f5c"/><rect x="714" y="118" width="10" height="10" fill="#3b2f5c"/><rect x="787" y="249" width="10" height="10" fill="#3b2f5c"/><rect x="860" y="380" width="10" height="10" fill="#3b2f5c"/><rect x="933" y="511" width="10" height="10" fill="#3b2f5c"/>
+  <g shape-rendering="crispEdges">
+    <rect x="620" y="160" width="360" height="300" fill="#ece8df"/>
+    <rect x="620" y="160" width="360" height="40" fill="#8f7bd6"/>
+    <rect x="650" y="240" width="300" height="50" fill="#fff" stroke="#1c1b19" stroke-width="4"/>
+    <text x="664" y="274" class="t-mono" font-size="25" font-weight="700" fill="#c3291b">' OR '1'='1</text>
+    <rect x="650" y="320" width="300" height="50" fill="#fff" stroke="#1c1b19" stroke-width="4"/>
+    <rect x="666" y="337" width="16" height="16" fill="#1c1b19"/><rect x="692" y="337" width="16" height="16" fill="#1c1b19"/><rect x="718" y="337" width="16" height="16" fill="#1c1b19"/><rect x="744" y="337" width="16" height="16" fill="#1c1b19"/><rect x="770" y="337" width="16" height="16" fill="#1c1b19"/><rect x="796" y="337" width="16" height="16" fill="#1c1b19"/>
+    <rect x="740" y="396" width="120" height="44" fill="#1c1b19"/><rect x="756" y="410" width="88" height="16" fill="#f2d35a"/>
+    <rect x="740" y="560" width="20" height="20" fill="#3b2f5c"/><rect x="760" y="560" width="20" height="20" fill="#3b2f5c"/><rect x="780" y="560" width="20" height="20" fill="#3b2f5c"/><rect x="800" y="560" width="20" height="20" fill="#3b2f5c"/><rect x="820" y="560" width="20" height="20" fill="#3b2f5c"/><rect x="840" y="560" width="20" height="20" fill="#3b2f5c"/><rect x="720" y="580" width="20" height="20" fill="#3b2f5c"/><rect x="740" y="580" width="20" height="20" fill="#8f7bd6"/><rect x="760" y="580" width="20" height="20" fill="#8f7bd6"/><rect x="780" y="580" width="20" height="20" fill="#8f7bd6"/><rect x="800" y="580" width="20" height="20" fill="#8f7bd6"/><rect x="820" y="580" width="20" height="20" fill="#8f7bd6"/><rect x="840" y="580" width="20" height="20" fill="#8f7bd6"/><rect x="860" y="580" width="20" height="20" fill="#3b2f5c"/><rect x="700" y="600" width="20" height="20" fill="#3b2f5c"/><rect x="720" y="600" width="20" height="20" fill="#8f7bd6"/><rect x="740" y="600" width="20" height="20" fill="#8f7bd6"/><rect x="760" y="600" width="20" height="20" fill="#8f7bd6"/><rect x="780" y="600" width="20" height="20" fill="#8f7bd6"/><rect x="800" y="600" width="20" height="20" fill="#8f7bd6"/><rect x="820" y="600" width="20" height="20" fill="#8f7bd6"/><rect x="840" y="600" width="20" height="20" fill="#8f7bd6"/><rect x="860" y="600" width="20" height="20" fill="#8f7bd6"/><rect x="880" y="600" width="20" height="20" fill="#3b2f5c"/><rect x="700" y="620" width="20" height="20" fill="#3b2f5c"/><rect x="720" y="620" width="20" height="20" fill="#3b2f5c"/><rect x="740" y="620" width="20" height="20" fill="#8f7bd6"/><rect x="760" y="620" width="20" height="20" fill="#8f7bd6"/><rect x="780" y="620" width="20" height="20" fill="#8f7bd6"/><rect x="800" y="620" width="20" height="20" fill="#8f7bd6"/><rect x="820" y="620" width="20" height="20" fill="#8f7bd6"/><rect x="840" y="620" width="20" height="20" fill="#8f7bd6"/><rect x="860" y="620" width="20" height="20" fill="#3b2f5c"/><rect x="880" y="620" width="20" height="20" fill="#3b2f5c"/><rect x="700" y="640" width="20" height="20" fill="#3b2f5c"/><rect x="720" y="640" width="20" height="20" fill="#5b4b99"/><rect x="740" y="640" width="20" height="20" fill="#3b2f5c"/><rect x="760" y="640" width="20" height="20" fill="#3b2f5c"/><rect x="780" y="640" width="20" height="20" fill="#3b2f5c"/><rect x="800" y="640" width="20" height="20" fill="#3b2f5c"/><rect x="820" y="640" width="20" height="20" fill="#3b2f5c"/><rect x="840" y="640" width="20" height="20" fill="#3b2f5c"/><rect x="860" y="640" width="20" height="20" fill="#5b4b99"/><rect x="880" y="640" width="20" height="20" fill="#3b2f5c"/><rect x="700" y="660" width="20" height="20" fill="#3b2f5c"/><rect x="720" y="660" width="20" height="20" fill="#5b4b99"/><rect x="740" y="660" width="20" height="20" fill="#5b4b99"/><rect x="760" y="660" width="20" height="20" fill="#5b4b99"/><rect x="780" y="660" width="20" height="20" fill="#5b4b99"/><rect x="800" y="660" width="20" height="20" fill="#5b4b99"/><rect x="820" y="660" width="20" height="20" fill="#5b4b99"/><rect x="840" y="660" width="20" height="20" fill="#5b4b99"/><rect x="860" y="660" width="20" height="20" fill="#5b4b99"/><rect x="880" y="660" width="20" height="20" fill="#3b2f5c"/><rect x="700" y="680" width="20" height="20" fill="#3b2f5c"/><rect x="720" y="680" width="20" height="20" fill="#3b2f5c"/><rect x="740" y="680" width="20" height="20" fill="#5b4b99"/><rect x="760" y="680" width="20" height="20" fill="#5b4b99"/><rect x="780" y="680" width="20" height="20" fill="#5b4b99"/><rect x="800" y="680" width="20" height="20" fill="#5b4b99"/><rect x="820" y="680" width="20" height="20" fill="#5b4b99"/><rect x="840" y="680" width="20" height="20" fill="#5b4b99"/><rect x="860" y="680" width="20" height="20" fill="#3b2f5c"/><rect x="880" y="680" width="20" height="20" fill="#3b2f5c"/><rect x="700" y="700" width="20" height="20" fill="#3b2f5c"/><rect x="720" y="700" width="20" height="20" fill="#5b4b99"/><rect x="740" y="700" width="20" height="20" fill="#3b2f5c"/><rect x="760" y="700" width="20" height="20" fill="#3b2f5c"/><rect x="780" y="700" width="20" height="20" fill="#3b2f5c"/><rect x="800" y="700" width="20" height="20" fill="#3b2f5c"/><rect x="820" y="700" width="20" height="20" fill="#3b2f5c"/><rect x="840" y="700" width="20" height="20" fill="#3b2f5c"/><rect x="860" y="700" width="20" height="20" fill="#5b4b99"/><rect x="880" y="700" width="20" height="20" fill="#3b2f5c"/><rect x="700" y="720" width="20" height="20" fill="#3b2f5c"/><rect x="720" y="720" width="20" height="20" fill="#5b4b99"/><rect x="740" y="720" width="20" height="20" fill="#5b4b99"/><rect x="760" y="720" width="20" height="20" fill="#5b4b99"/><rect x="780" y="720" width="20" height="20" fill="#5b4b99"/><rect x="800" y="720" width="20" height="20" fill="#5b4b99"/><rect x="820" y="720" width="20" height="20" fill="#5b4b99"/><rect x="840" y="720" width="20" height="20" fill="#5b4b99"/><rect x="860" y="720" width="20" height="20" fill="#5b4b99"/><rect x="880" y="720" width="20" height="20" fill="#3b2f5c"/><rect x="700" y="740" width="20" height="20" fill="#3b2f5c"/><rect x="720" y="740" width="20" height="20" fill="#3b2f5c"/><rect x="740" y="740" width="20" height="20" fill="#5b4b99"/><rect x="760" y="740" width="20" height="20" fill="#5b4b99"/><rect x="780" y="740" width="20" height="20" fill="#5b4b99"/><rect x="800" y="740" width="20" height="20" fill="#5b4b99"/><rect x="820" y="740" width="20" height="20" fill="#5b4b99"/><rect x="840" y="740" width="20" height="20" fill="#5b4b99"/><rect x="860" y="740" width="20" height="20" fill="#3b2f5c"/><rect x="880" y="740" width="20" height="20" fill="#3b2f5c"/><rect x="720" y="760" width="20" height="20" fill="#3b2f5c"/><rect x="740" y="760" width="20" height="20" fill="#3b2f5c"/><rect x="760" y="760" width="20" height="20" fill="#3b2f5c"/><rect x="780" y="760" width="20" height="20" fill="#3b2f5c"/><rect x="800" y="760" width="20" height="20" fill="#3b2f5c"/><rect x="820" y="760" width="20" height="20" fill="#3b2f5c"/><rect x="840" y="760" width="20" height="20" fill="#3b2f5c"/><rect x="860" y="760" width="20" height="20" fill="#3b2f5c"/>
+    <rect x="910" y="600" width="20" height="20" fill="#f2d35a"/><rect x="930" y="600" width="20" height="20" fill="#f2d35a"/><rect x="950" y="600" width="20" height="20" fill="#f2d35a"/><rect x="970" y="600" width="20" height="20" fill="#f2d35a"/><rect x="890" y="620" width="20" height="20" fill="#f2d35a"/><rect x="990" y="620" width="20" height="20" fill="#f2d35a"/><rect x="890" y="640" width="20" height="20" fill="#f2d35a"/><rect x="990" y="640" width="20" height="20" fill="#f2d35a"/><rect x="890" y="660" width="20" height="20" fill="#f2d35a"/><rect x="870" y="680" width="20" height="20" fill="#1c1b19"/><rect x="890" y="680" width="20" height="20" fill="#1c1b19"/><rect x="910" y="680" width="20" height="20" fill="#1c1b19"/><rect x="930" y="680" width="20" height="20" fill="#1c1b19"/><rect x="950" y="680" width="20" height="20" fill="#1c1b19"/><rect x="970" y="680" width="20" height="20" fill="#1c1b19"/><rect x="990" y="680" width="20" height="20" fill="#1c1b19"/><rect x="1010" y="680" width="20" height="20" fill="#1c1b19"/><rect x="870" y="700" width="20" height="20" fill="#1c1b19"/><rect x="890" y="700" width="20" height="20" fill="#f2d35a"/><rect x="910" y="700" width="20" height="20" fill="#f2d35a"/><rect x="930" y="700" width="20" height="20" fill="#f2d35a"/><rect x="950" y="700" width="20" height="20" fill="#f2d35a"/><rect x="970" y="700" width="20" height="20" fill="#f2d35a"/><rect x="990" y="700" width="20" height="20" fill="#f2d35a"/><rect x="1010" y="700" width="20" height="20" fill="#1c1b19"/><rect x="870" y="720" width="20" height="20" fill="#1c1b19"/><rect x="890" y="720" width="20" height="20" fill="#f2d35a"/><rect x="910" y="720" width="20" height="20" fill="#f2d35a"/><rect x="970" y="720" width="20" height="20" fill="#f2d35a"/><rect x="990" y="720" width="20" height="20" fill="#f2d35a"/><rect x="1010" y="720" width="20" height="20" fill="#1c1b19"/><rect x="870" y="740" width="20" height="20" fill="#1c1b19"/><rect x="890" y="740" width="20" height="20" fill="#f2d35a"/><rect x="910" y="740" width="20" height="20" fill="#f2d35a"/><rect x="930" y="740" width="20" height="20" fill="#f2d35a"/><rect x="970" y="740" width="20" height="20" fill="#f2d35a"/><rect x="990" y="740" width="20" height="20" fill="#f2d35a"/><rect x="1010" y="740" width="20" height="20" fill="#1c1b19"/><rect x="870" y="760" width="20" height="20" fill="#1c1b19"/><rect x="890" y="760" width="20" height="20" fill="#f2d35a"/><rect x="910" y="760" width="20" height="20" fill="#f2d35a"/><rect x="930" y="760" width="20" height="20" fill="#f2d35a"/><rect x="950" y="760" width="20" height="20" fill="#f2d35a"/><rect x="970" y="760" width="20" height="20" fill="#f2d35a"/><rect x="990" y="760" width="20" height="20" fill="#f2d35a"/><rect x="1010" y="760" width="20" height="20" fill="#1c1b19"/><rect x="870" y="780" width="20" height="20" fill="#1c1b19"/><rect x="890" y="780" width="20" height="20" fill="#1c1b19"/><rect x="910" y="780" width="20" height="20" fill="#1c1b19"/><rect x="930" y="780" width="20" height="20" fill="#1c1b19"/><rect x="950" y="780" width="20" height="20" fill="#1c1b19"/><rect x="970" y="780" width="20" height="20" fill="#1c1b19"/><rect x="990" y="780" width="20" height="20" fill="#1c1b19"/><rect x="1010" y="780" width="20" height="20" fill="#1c1b19"/>
+    <rect x="620" y="840" width="360" height="40" fill="#c3291b"/>
+    <text x="800" y="870" text-anchor="middle" class="t-mono" font-size="24" font-weight="700" fill="#fff">SQL INJECTION</text>
+  </g></svg></div></div>
+  </div>
+</header>
+<div class="case-body"><div class="wrap">
+<section class="case-sec">
+    <h2 class="case-sec-title display" data-reveal><span class="reveal-line"><span>The idea</span></span></h2>
+    <div class="case-sec-body prose"><p class="b-lead">When user input is pasted straight into a database query, the input can change what the query means. Both films explain that one idea — fast.</p></div>
+  </section>
+<section class="case-sec">
+    <h2 class="case-sec-title display" data-reveal><span class="reveal-line"><span>Pixel art</span></span></h2>
+    <div class="case-sec-body prose"><dl class="b-facts"><div><dt>Length</dt><dd>About 38 seconds</dd></div><div><dt>Format</dt><dd>Vertical, 9:16</dd></div><div><dt>Resolution</dt><dd>Drawn at 180 × 320, scaled ×6 to 1080 × 1920</dd></div><div><dt>Tools</dt><dd>Python and Pillow</dd></div><div><dt>Language</dt><dd>Arabic</dd></div></dl>
+<p class="b-p">It went through several review rounds on composition, lighting, motion, Arabic text placement and scene timing.</p></div>
+  </section>
+<section class="case-sec">
+    <h2 class="case-sec-title display" data-reveal><span class="reveal-line"><span>Flat vector</span></span></h2>
+    <div class="case-sec-body prose"><dl class="b-facts"><div><dt>Length</dt><dd>66 seconds</dd></div><div><dt>Style</dt><dd>Flat 2D vector animation</dd></div></dl></div>
+  </section>
+</div></div>
+<section class="case-next" aria-label="Keep reading"><div class="wrap case-next-grid">
+  <a class="next-link" href="../../work/lacasa-mall/"><span class="k">Next case file</span><span class="t display"><span>LACASA MALL</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+  <a class="btn btn-ghost" href="../../"><span>Back to portfolio</span><span class="btn-arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+</div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <p class="foot-about">Cybersecurity Engineering student at UCAS in Gaza, on the DevSecOps track. Every project here has a case file — what it is, what I did, and where it stands.</p>
+      <nav aria-label="Footer"><h2>Site</h2><ul>
+        <li><a href="../../">Home</a></li>
+        <li><a href="../../work/">Work</a></li>
+        <li><a href="../../about/">About</a></li>
+        <li><a href="../../academics/">Academics</a></li>
+        <li><a href="../../lab/">Lab notebook</a></li>
+        <li><a href="../../colophon/">Colophon</a></li>
+      </ul></nav>
+      <div><h2>Elsewhere</h2><ul>
+        <li><a href="mailto:ybulbul@smail.ucas.edu.ps">Email</a></li>
+        <li><a href="https://www.linkedin.com/in/yahia-bulbul-cy/">LinkedIn</a></li>
+        <li><a href="https://github.com/ybulbul-cy">GitHub</a></li>
+        
+        
+      </ul></div>
+      <a class="to-top" href="#main">Back to top <span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+    </div>
+  </div>
+  <div class="wrap"><p class="foot-mark display" aria-hidden="true">Yahia Bulbul</p></div>
+  <div class="wrap"><div class="foot-base"><span>© <span data-year>2026</span> Yahia Bulbul. Gaza, Palestine.</span><span><a href="../../colophon/">How this site is made</a></span></div></div>
+</footer>
+<nav class="dock" aria-label="Case file"><div class="dock-inner"><a class="dock-home" href="../../"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M14 8H3M7 4L3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Portfolio</span></a><span class="dock-sep" aria-hidden="true"></span><a href="../../work/sql-injection-explainers/" aria-current="page">SQL injection, explained</a><a href="../../work/">All work</a></div></nav>
+</body>
+</html>
