@@ -1260,7 +1260,18 @@ export const lab = {
       { label: 'Source on GitHub', href: 'https://github.com/ybulbul-cy/java-library-system' },
     ] },
     { ctx: 'Data processing', title: 'Arabic spreadsheets in Python', body: ['Filtering and transformation rules applied to Arabic Excel files with Python and openpyxl.'], stack: 'Python, openpyxl' },
-    { ctx: 'Writing', title: 'A Linux storage guide', body: ['A guide to Linux storage delivered as a single, self-contained HTML file with an enterprise-style design.'], stack: 'Linux, HTML, CSS' },
+    { ctx: 'Guide & labs → release 1.0.0', title: 'Linux storage, hands on', body: [
+      'An Arabic guide in eleven chapters, from block devices to partitions, ext4, mounts, permissions, LVM, backups and troubleshooting, with nine labs that each set up, verify and clean up after themselves.',
+      'Every lab works on image files attached as loop devices inside a disposable VM. The scripts never accept a `/dev/...` path, refuse symlinks, and check the whole ownership chain (image → loop → partition → UUID → mount → volume group) before they change anything. No `eval`, no `rm -rf`, no forced unmounts, no repairing `fsck`.',
+      'Results: lint 0 findings, 69/69 unit and 34/34 docs checks, and 44 integration checks passing on real loop devices. The two LVM labs are marked not executed, because the test kernel has no device-mapper.',
+    ], stack: 'Bash, util-linux, e2fsprogs, gdisk, LVM2, ACL, ShellCheck', shots: [
+      { src: 'assets/img/linux-storage/02-safety-refusals.webp', w: 1200, h: 445, caption: 'Safety barriers: a raw device, a symlinked workdir and a missing confirmation are all refused (exit 3).' },
+      { src: 'assets/img/linux-storage/03-lab02-gpt-on-loop.webp', w: 1200, h: 805, caption: 'LAB-02: a GPT partition inside a 512 MiB image on a loop device, verified and cleaned up.' },
+      { src: 'assets/img/linux-storage/06-lab09-troubleshooting.webp', w: 1200, h: 850, caption: 'LAB-09: a full disk, inode exhaustion, a permission error, a wrong UUID and a read-only fsck.' },
+      { src: 'assets/img/linux-storage/07-test-suites.webp', w: 1200, h: 1503, caption: 'Test suites: lint, unit, docs and the integration run on real loop devices.' },
+    ], links: [
+      { label: 'Guide & labs on GitHub', href: 'https://github.com/ybulbul-cy/linux-storage-labs' },
+    ] },
     { ctx: 'University lab', title: 'Oracle Database labs', body: ['Experiments with Oracle SQLcl, and administering the HR user in Oracle Database.'], stack: 'Oracle Database, SQL' },
     { ctx: 'Security labs', title: 'Tools, used carefully', body: ['Nmap for discovery, Nikto for web servers, SQLmap for SQL injection testing and Hydra for authentication strength — on Kali Linux and Termux, only in environments I’m authorized to test.', 'Alongside them: Wi-Fi security (WPA/WPA2) and web application security.'], stack: 'Kali Linux, Termux' },
     { ctx: 'Coursework', title: 'Exercises in Java, C and Python', body: ['Prime-number checks, sums and averages, grade classification, multiplication tables and flowcharts — and pages that teach programming concepts.'], stack: 'Java, C, Python' },

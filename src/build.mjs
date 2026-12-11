@@ -512,7 +512,7 @@ function labPage() {
   const L = C.lab;
   const body = `${innerHero(ctx, { title: 'Lab notebook', intro: L.intro, crumbsLabel: 'Lab notebook' })}
 <section class="section-tight" style="padding-top:0"><div class="wrap">
-  <div class="lab-list">${L.entries.map((e) => `<article class="lab-entry"><p class="ctx">${esc(e.ctx)}</p><h2>${esc(e.title)}</h2>${e.body.map((b) => `<p>${md(b, ctx)}</p>`).join('')}<p class="stack">${esc(e.stack)}</p>${e.links ? `<div class="lab-actions">${e.links.map((l, i) => btn(ctx.url(l.href), esc(l.label), { ghost: i > 0 })).join('')}</div>` : ''}</article>`).join('')}</div>
+  <div class="lab-list">${L.entries.map((e) => `<article class="lab-entry"><p class="ctx">${esc(e.ctx)}</p><h2>${esc(e.title)}</h2>${e.body.map((b) => `<p>${md(b, ctx)}</p>`).join('')}<p class="stack">${esc(e.stack)}</p>${e.shots ? `<div class="lab-shots">${e.shots.map((sh) => `<figure><a href="${attr(ctx.url('@' + sh.src))}"><img src="${attr(ctx.url('@' + sh.src))}" width="${sh.w}" height="${sh.h}" loading="lazy" alt="${attr(sh.caption)}"></a><figcaption>${esc(sh.caption)}</figcaption></figure>`).join('')}</div>` : ''}${e.links ? `<div class="lab-actions">${e.links.map((l, i) => btn(ctx.url(l.href), esc(l.label), { ghost: i > 0 })).join('')}</div>` : ''}</article>`).join('')}</div>
 </div></section>`;
   return page(ctx, { title: 'Lab notebook — Yahia Bulbul', description: 'Smaller builds, studies and exercises: sockets, authentication analysis, data processing, Oracle labs and security tooling.', kind: 'inner', body });
 }

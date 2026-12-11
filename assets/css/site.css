@@ -770,6 +770,14 @@ html:not(.js) .case-hero .js-fade { opacity: 1; transform: none; }
 .lab-entry p { color: var(--ink-2); font-size: 1.02rem; }
 .lab-entry p + p { margin-top: 10px; }
 .lab-entry .stack { margin-top: 12px; font-size: .9rem; color: var(--muted); }
+.lab-shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 20px; }
+.lab-shots figure { margin: 0; }
+.lab-shots a { display: block; border-radius: 10px; overflow: hidden; background: #181614; box-shadow: 0 1px 0 rgba(0,0,0,.08); transition: transform .3s cubic-bezier(.2,0,0,1); }
+.lab-shots a:hover, .lab-shots a:focus-visible { transform: translateY(-2px); }
+.lab-shots img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; }
+.lab-shots figcaption { margin-top: 8px; font-size: .88rem; color: var(--muted); line-height: 1.45; }
+@media (max-width: 640px) { .lab-shots { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .lab-shots a { transition: none; } }
 .lab-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 
 /* 404 */
