@@ -1228,7 +1228,7 @@ export const academics = {
   ],
   work: [
     { title: 'NETRIX CHRONOS', text: 'My project for the Laravel course: a network security time machine, starting from a full SRS.', href: '@work/netrix-chronos/' },
-    { title: 'Library system in Java', text: 'A lab assignment, built to the brief.' },
+    { title: 'Library system in Java', text: 'Started as a lab assignment, rebuilt as a tested 1.0.0 release: Java 21, JDBC and SQLite, 126 tests.', href: 'https://github.com/ybulbul-cy/java-library-system' },
     { title: 'Oracle Database labs', text: 'Experiments with Oracle SQLcl and administering the HR user in Oracle Database.' },
     { title: 'Exercises in Java, C and Python', text: 'Prime-number checks, sums and averages, grade classification, multiplication tables and flowcharts.' },
     { title: 'Educational programming pages', text: 'Pages that explain programming concepts.' },
@@ -1251,7 +1251,12 @@ export const lab = {
   entries: [
     { ctx: 'Networking & sockets', title: 'TCP chat server and client', body: ['A chat server and client in Python over TCP, built and run on Windows.'], stack: 'Python, TCP sockets, Windows' },
     { ctx: 'Security study', title: 'One-way authentication', body: ['A study of subscriber authentication on MikroTik-based networks: when only the subscriber proves who it is, a rogue network can pretend to be the real one.', 'The defenses I mapped: mutual authentication (mutual TLS), challenge–response, and protection against replayed messages.'], stack: 'MikroTik, authentication protocols' },
-    { ctx: 'University lab', title: 'Library system in Java', body: ['A library system written for a programming lab assignment, kept exactly to the brief.'], stack: 'Java' },
+    { ctx: 'University lab → release 1.0.0', title: 'Library system in Java', body: [
+      'It began as a programming lab assignment. I took it further: a written SRS, then a local, single-operator library system — titles, copies, members, borrowing, returns, renewals, overdue and inventory reports, CSV export, and backup and restore that verifies itself.',
+      'Layered OOP (domain, services, repositories, CLI), with JDBC transactions on SQLite so two people can never borrow the same copy. Every query is a `PreparedStatement`, CSV cells that a spreadsheet would run as formulas are neutralised, database files are created owner-only (`0600`), and inventory codes come from `SecureRandom`, not a counter.',
+      '126 automated tests and a 35-step end-to-end run of the packaged JAR all pass; on 10,000 books and 50,000 loans the 95th-percentile search takes about 23 ms against a 500 ms target.',
+      'Source, docs and test report: [github.com/ybulbul-cy/java-library-system](https://github.com/ybulbul-cy/java-library-system).',
+    ], stack: 'Java 21, Maven, JDBC, SQLite, JUnit 5' },
     { ctx: 'Data processing', title: 'Arabic spreadsheets in Python', body: ['Filtering and transformation rules applied to Arabic Excel files with Python and openpyxl.'], stack: 'Python, openpyxl' },
     { ctx: 'Writing', title: 'A Linux storage guide', body: ['A guide to Linux storage delivered as a single, self-contained HTML file with an enterprise-style design.'], stack: 'Linux, HTML, CSS' },
     { ctx: 'University lab', title: 'Oracle Database labs', body: ['Experiments with Oracle SQLcl, and administering the HR user in Oracle Database.'], stack: 'Oracle Database, SQL' },
