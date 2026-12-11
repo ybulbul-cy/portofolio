@@ -1270,6 +1270,7 @@ export const lab = {
       { src: 'assets/img/linux-storage/06-lab09-troubleshooting.webp', w: 1200, h: 850, caption: 'LAB-09: a full disk, inode exhaustion, a permission error, a wrong UUID and a read-only fsck.' },
       { src: 'assets/img/linux-storage/07-test-suites.webp', w: 1200, h: 1503, caption: 'Test suites: lint, unit, docs and the integration run on real loop devices.' },
     ], links: [
+      { label: 'Download v1.0.0', href: 'https://github.com/ybulbul-cy/linux-storage-labs/releases/tag/v1.0.0' },
       { label: 'Guide & labs on GitHub', href: 'https://github.com/ybulbul-cy/linux-storage-labs' },
     ] },
     { ctx: 'University lab', title: 'Oracle Database labs', body: ['Experiments with Oracle SQLcl, and administering the HR user in Oracle Database.'], stack: 'Oracle Database, SQL' },
