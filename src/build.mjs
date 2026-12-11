@@ -512,7 +512,7 @@ function labPage() {
   const L = C.lab;
   const body = `${innerHero(ctx, { title: 'Lab notebook', intro: L.intro, crumbsLabel: 'Lab notebook' })}
 <section class="section-tight" style="padding-top:0"><div class="wrap">
-  <div class="lab-list">${L.entries.map((e) => `<article class="lab-entry"><p class="ctx">${esc(e.ctx)}</p><h2>${esc(e.title)}</h2>${e.body.map((b) => `<p>${md(b, ctx)}</p>`).join('')}<p class="stack">${esc(e.stack)}</p></article>`).join('')}</div>
+  <div class="lab-list">${L.entries.map((e) => `<article class="lab-entry"><p class="ctx">${esc(e.ctx)}</p><h2>${esc(e.title)}</h2>${e.body.map((b) => `<p>${md(b, ctx)}</p>`).join('')}<p class="stack">${esc(e.stack)}</p>${e.links ? `<div class="lab-actions">${e.links.map((l, i) => btn(ctx.url(l.href), esc(l.label), { ghost: i > 0 })).join('')}</div>` : ''}</article>`).join('')}</div>
 </div></section>`;
   return page(ctx, { title: 'Lab notebook — Yahia Bulbul', description: 'Smaller builds, studies and exercises: sockets, authentication analysis, data processing, Oracle labs and security tooling.', kind: 'inner', body });
 }

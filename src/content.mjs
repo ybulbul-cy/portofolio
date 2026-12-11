@@ -1255,8 +1255,10 @@ export const lab = {
       'It began as a programming lab assignment. I took it further: a written SRS, then a local, single-operator library system — titles, copies, members, borrowing, returns, renewals, overdue and inventory reports, CSV export, and backup and restore that verifies itself.',
       'Layered OOP (domain, services, repositories, CLI), with JDBC transactions on SQLite so two people can never borrow the same copy. Every query is a `PreparedStatement`, CSV cells that a spreadsheet would run as formulas are neutralised, database files are created owner-only (`0600`), and inventory codes come from `SecureRandom`, not a counter.',
       '126 automated tests and a 35-step end-to-end run of the packaged JAR all pass; on 10,000 books and 50,000 loans the 95th-percentile search takes about 23 ms against a 500 ms target.',
-      'Source, docs and test report: [github.com/ybulbul-cy/java-library-system](https://github.com/ybulbul-cy/java-library-system).',
-    ], stack: 'Java 21, Maven, JDBC, SQLite, JUnit 5' },
+    ], stack: 'Java 21, Maven, JDBC, SQLite, JUnit 5', links: [
+      { label: 'Download v1.0.0', href: 'https://github.com/ybulbul-cy/java-library-system/releases/tag/v1.0.0' },
+      { label: 'Source on GitHub', href: 'https://github.com/ybulbul-cy/java-library-system' },
+    ] },
     { ctx: 'Data processing', title: 'Arabic spreadsheets in Python', body: ['Filtering and transformation rules applied to Arabic Excel files with Python and openpyxl.'], stack: 'Python, openpyxl' },
     { ctx: 'Writing', title: 'A Linux storage guide', body: ['A guide to Linux storage delivered as a single, self-contained HTML file with an enterprise-style design.'], stack: 'Linux, HTML, CSS' },
     { ctx: 'University lab', title: 'Oracle Database labs', body: ['Experiments with Oracle SQLcl, and administering the HR user in Oracle Database.'], stack: 'Oracle Database, SQL' },
