@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shelves — case file — Yahia Bulbul</title>
-<meta name="description" content="Moves shelf logging from paper to an app: staff record stock changes per shelf, a manager approves them, and every change is kept.">
+<meta name="description" content="Replaces paper restocking slips with an Android app: a worker picks a shelf, asks for the items it needs, and a manager processes the request while every step stays on record.">
 <link rel="canonical" href="https://ybulbul-cy.github.io/portofolio/work/shelves/">
 <meta name="theme-color" content="#d8d6cf">
 <meta name="color-scheme" content="light">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Yahia Bulbul">
 <meta property="og:title" content="Shelves — case file — Yahia Bulbul">
-<meta property="og:description" content="Moves shelf logging from paper to an app: staff record stock changes per shelf, a manager approves them, and every change is kept.">
+<meta property="og:description" content="Replaces paper restocking slips with an Android app: a worker picks a shelf, asks for the items it needs, and a manager processes the request while every step stays on record.">
 <meta property="og:url" content="https://ybulbul-cy.github.io/portofolio/work/shelves/">
 <meta property="og:image" content="https://ybulbul-cy.github.io/portofolio/assets/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Shelves — case file — Yahia Bulbul">
-<meta name="twitter:description" content="Moves shelf logging from paper to an app: staff record stock changes per shelf, a manager approves them, and every change is kept.">
+<meta name="twitter:description" content="Replaces paper restocking slips with an Android app: a worker picks a shelf, asks for the items it needs, and a manager processes the request while every step stays on record.">
 <meta name="twitter:image" content="https://ybulbul-cy.github.io/portofolio/assets/img/og.jpg">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
@@ -64,9 +64,9 @@
 <header class="case-hero has-cover" data-header-theme="dark">
   <div class="wrap">
     <nav class="crumbs js-fade" aria-label="Breadcrumb"><a href="../../">Portfolio</a><span class="sep">/</span><a href="../../work/">Work</a></nav>
-    <div class="case-top"><div><h1 class="case-title display"><span class="reveal-line" style="--i:0"><span>SHELVES</span></span></h1><p class="case-sub js-fade" style="--i:1">Shelves management system</p></div><div><span class="stamp" aria-label="Status: Prototype">Prototype</span></div></div>
-       <p class="case-summary js-fade" style="--i:2">Moves shelf logging from paper to an app: staff record stock changes per shelf, a manager approves them, and every change is kept.</p>
-       <dl class="case-meta js-fade" style="--i:3"><div><dt>Role</dt><dd>Product definition, phase planning, review</dd></div><div><dt>Timeline</dt><dd>2026</dd></div><div><dt>Stack</dt><dd>Flutter, FastAPI (Python), PostgreSQL, JWT</dd></div><div><dt>Status</dt><dd>Prototype built in five phases, with tests</dd></div></dl>
+    <div class="case-top"><div><h1 class="case-title display"><span class="reveal-line" style="--i:0"><span>SHELVES</span></span></h1><p class="case-sub js-fade" style="--i:1">Shelf restocking requests</p></div><div><span class="stamp" aria-label="Status: Release 1.0.0">Release 1.0.0</span></div></div>
+       <p class="case-summary js-fade" style="--i:2">Replaces paper restocking slips with an Android app: a worker picks a shelf, asks for the items it needs, and a manager processes the request while every step stays on record.</p>
+       <dl class="case-meta js-fade" style="--i:3"><div><dt>Role</dt><dd>Requirements (SRS), phase planning, review</dd></div><div><dt>Timeline</dt><dd>2026</dd></div><div><dt>Stack</dt><dd>Flutter, FastAPI (Python), PostgreSQL 16, Docker Compose</dd></div><div><dt>Status</dt><dd>Release 1.0.0, 58 of 62 requirements passing</dd></div></dl>
     <div class="case-cover"><div class="cover" style="view-transition-name: cover-shelves"><svg class="art" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration: a shelf unit with stock changes and an approval stamp" xmlns="http://www.w3.org/2000/svg"><rect width="1600" height="1000" fill="#e7e1d3"/>
   <defs><pattern id="sh-grain-r" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0 6h12" stroke="rgba(28,27,25,.05)" stroke-width="1"/></pattern></defs>
   <rect width="1600" height="1000" fill="url(#sh-grain-r)"/>
@@ -87,24 +87,25 @@
 <div class="case-body"><div class="wrap">
 <section class="case-sec">
     <h2 class="case-sec-title display" data-reveal><span class="reveal-line"><span>The problem</span></span></h2>
-    <div class="case-sec-body prose"><p class="b-lead">Shelf operations in the mall were logged by hand.</p>
-<p class="b-p">Shelves replaces part of that manual logging with an app — and puts a manager’s approval on every change before it counts.</p></div>
+    <div class="case-sec-body prose"><p class="b-lead">Restocking in the store ran on paper: what a shelf needed was written down, and nobody could see where a request stood.</p>
+<p class="b-p">Shelves moves that to an app. Workers send requests from the shelf, managers work through them, and each request keeps a history that can’t be edited.</p></div>
   </section>
 <section class="case-sec is-wide">
     <h2 class="case-sec-title display" data-reveal><span class="reveal-line"><span>How it works</span></span></h2>
-    <div class="case-sec-body prose"><ol class="b-steps" data-reveal><li style="--i:0"><span class="s-title">Sign in</span><span class="s-text">The employee opens the app.</span></li><li style="--i:1"><span class="s-title">Pick a shelf</span><span class="s-text">And the products on it.</span></li><li style="--i:2"><span class="s-title">Record</span><span class="s-text">Add or remove quantities.</span></li><li style="--i:3"><span class="s-title">Report</span><span class="s-text">Send the operation to the manager.</span></li><li style="--i:4"><span class="s-title">Approve</span><span class="s-text">The manager reviews it.</span></li><li style="--i:5"><span class="s-title">Recorded</span><span class="s-text">The change is written to the system.</span></li></ol></div>
+    <div class="case-sec-body prose"><ol class="b-steps" data-reveal><li style="--i:0"><span class="s-title">Pick a shelf</span><span class="s-text">The worker opens the app and chooses a shelf.</span></li><li style="--i:1"><span class="s-title">Build the request</span><span class="s-text">Items and quantities, with + and − buttons.</span></li><li style="--i:2"><span class="s-title">Review and send</span><span class="s-text">Sent safely even on a weak connection: a retry never creates a second request.</span></li><li style="--i:3"><span class="s-title">Process</span><span class="s-text">The manager moves it from pending to processing.</span></li><li style="--i:4"><span class="s-title">Close</span><span class="s-text">Completed, or cancelled with a reason.</span></li><li style="--i:5"><span class="s-title">Follow up</span><span class="s-text">The worker sees the status of their own requests.</span></li></ol></div>
   </section>
 <section class="case-sec">
-    <h2 class="case-sec-title display" data-reveal><span class="reveal-line"><span>Built in five phases</span></span></h2>
-    <div class="case-sec-body prose"><div class="b-table-wrap"><table class="b-table"><thead><tr><th scope="col">Phase</th><th scope="col">Scope</th></tr></thead><tbody><tr><td>Phase 1</td><td>Foundation</td></tr><tr><td>Phase 2</td><td>Sign-in and authentication</td></tr><tr><td>Phase 3</td><td>Products and shelves</td></tr><tr><td>Phase 4</td><td>Staff operations</td></tr><tr><td>Phase 5</td><td>Manager dashboard</td></tr></tbody></table></div></div>
+    <h2 class="case-sec-title display" data-reveal><span class="reveal-line"><span>What’s inside</span></span></h2>
+    <div class="case-sec-body prose"><div class="b-table-wrap"><table class="b-table"><thead><tr><th scope="col">Part</th><th scope="col">Built with</th></tr></thead><tbody><tr><td>API</td><td>FastAPI, SQLAlchemy 2, Alembic, PostgreSQL 16</td></tr><tr><td>Android app</td><td>Flutter, Arabic right-to-left interface</td></tr><tr><td>Deployment</td><td>Docker Compose, encrypted backups, nginx TLS example</td></tr></tbody></table></div></div>
   </section>
 <section class="case-sec">
-    <h2 class="case-sec-title display" data-reveal><span class="reveal-line"><span>Testing</span></span></h2>
-    <div class="case-sec-body prose"><p class="b-p">The FastAPI backend has its own test suite, and the logic inside the Flutter app is tested too.</p></div>
+    <h2 class="case-sec-title display" data-reveal><span class="reveal-line"><span>Tested</span></span></h2>
+    <div class="case-sec-body prose"><p class="b-p">127 API tests (98% coverage), 57 app tests (92% coverage), end-to-end runs against a real API, a load test and a restore drill. GitHub Actions runs lint, tests, a secret scan and a dependency scan, and builds the APK.</p></div>
   </section>
 <section class="case-sec">
     <h2 class="case-sec-title display" data-reveal><span class="reveal-line"><span>Status</span></span></h2>
-    <div class="case-sec-body prose"><p class="b-p">A working prototype, delivered in phases. It hasn’t been confirmed in daily use at the mall yet.</p></div>
+    <div class="case-sec-body prose"><p class="b-p">Release 1.0.0: 58 of 62 requirements pass. The APK is built but not yet installed on a real device, and the API hasn’t been deployed behind a real TLS certificate.</p>
+<div class="lab-actions"><a class="btn" href="https://github.com/ybulbul-cy/shelves-restock-requests/releases/tag/v1.0.0"><span>Download v1.0.0</span><span class="btn-arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="btn btn-ghost" href="https://github.com/ybulbul-cy/shelves-restock-requests"><span>Source on GitHub</span><span class="btn-arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div></div>
   </section>
 </div></div>
 <section class="case-next" aria-label="Keep reading"><div class="wrap case-next-grid">

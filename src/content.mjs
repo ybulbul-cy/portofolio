@@ -756,19 +756,19 @@ export const projects = [
     slug: 'shelves',
     name: 'Shelves',
     title: 'SHELVES',
-    fullTitle: 'Shelves management system',
+    fullTitle: 'Shelf restocking requests',
     area: 'engineering',
     type: 'Operations app',
     year: '2026',
-    stamp: 'Prototype',
+    stamp: 'Release 1.0.0',
     cover: 'shelves',
-    summary: `Moves shelf logging from paper to an app: staff record stock changes per shelf, a manager approves them, and every change is kept.`,
-    card: `Shelf stock changes recorded in an app, approved by a manager, kept on record.`,
+    summary: `Replaces paper restocking slips with an Android app: a worker picks a shelf, asks for the items it needs, and a manager processes the request while every step stays on record.`,
+    card: `Restocking requests from the shelf to the manager, in an Arabic Android app with a tested API.`,
     meta: [
-      ['Role', 'Product definition, phase planning, review'],
+      ['Role', 'Requirements (SRS), phase planning, review'],
       ['Timeline', '2026'],
-      ['Stack', 'Flutter, FastAPI (Python), PostgreSQL, JWT'],
-      ['Status', 'Prototype built in five phases, with tests'],
+      ['Stack', 'Flutter, FastAPI (Python), PostgreSQL 16, Docker Compose'],
+      ['Status', 'Release 1.0.0, 58 of 62 requirements passing'],
     ],
     pages: [
       {
@@ -776,33 +776,35 @@ export const projects = [
         nav: 'Overview',
         sections: [
           { title: 'The problem', blocks: [
-            { t: 'lead', text: `Shelf operations in the mall were logged by hand.` },
-            { t: 'p', text: `Shelves replaces part of that manual logging with an app — and puts a manager’s approval on every change before it counts.` },
+            { t: 'lead', text: `Restocking in the store ran on paper: what a shelf needed was written down, and nobody could see where a request stood.` },
+            { t: 'p', text: `Shelves moves that to an app. Workers send requests from the shelf, managers work through them, and each request keeps a history that can’t be edited.` },
           ] },
           { title: 'How it works', wide: true, blocks: [
             { t: 'steps', items: [
-              ['Sign in', 'The employee opens the app.'],
-              ['Pick a shelf', 'And the products on it.'],
-              ['Record', 'Add or remove quantities.'],
-              ['Report', 'Send the operation to the manager.'],
-              ['Approve', 'The manager reviews it.'],
-              ['Recorded', 'The change is written to the system.'],
+              ['Pick a shelf', 'The worker opens the app and chooses a shelf.'],
+              ['Build the request', 'Items and quantities, with + and − buttons.'],
+              ['Review and send', 'Sent safely even on a weak connection: a retry never creates a second request.'],
+              ['Process', 'The manager moves it from pending to processing.'],
+              ['Close', 'Completed, or cancelled with a reason.'],
+              ['Follow up', 'The worker sees the status of their own requests.'],
             ] },
           ] },
-          { title: 'Built in five phases', blocks: [
-            { t: 'table', head: ['Phase', 'Scope'], rows: [
-              ['Phase 1', 'Foundation'],
-              ['Phase 2', 'Sign-in and authentication'],
-              ['Phase 3', 'Products and shelves'],
-              ['Phase 4', 'Staff operations'],
-              ['Phase 5', 'Manager dashboard'],
+          { title: 'What’s inside', blocks: [
+            { t: 'table', head: ['Part', 'Built with'], rows: [
+              ['API', 'FastAPI, SQLAlchemy 2, Alembic, PostgreSQL 16'],
+              ['Android app', 'Flutter, Arabic right-to-left interface'],
+              ['Deployment', 'Docker Compose, encrypted backups, nginx TLS example'],
             ] },
           ] },
-          { title: 'Testing', blocks: [
-            { t: 'p', text: `The FastAPI backend has its own test suite, and the logic inside the Flutter app is tested too.` },
+          { title: 'Tested', blocks: [
+            { t: 'p', text: `127 API tests (98% coverage), 57 app tests (92% coverage), end-to-end runs against a real API, a load test and a restore drill. GitHub Actions runs lint, tests, a secret scan and a dependency scan, and builds the APK.` },
           ] },
           { title: 'Status', blocks: [
-            { t: 'p', text: `A working prototype, delivered in phases. It hasn’t been confirmed in daily use at the mall yet.` },
+            { t: 'p', text: `Release 1.0.0: 58 of 62 requirements pass. The APK is built but not yet installed on a real device, and the API hasn’t been deployed behind a real TLS certificate.` },
+            { t: 'links', items: [
+              { label: 'Download v1.0.0', href: 'https://github.com/ybulbul-cy/shelves-restock-requests/releases/tag/v1.0.0' },
+              { label: 'Source on GitHub', href: 'https://github.com/ybulbul-cy/shelves-restock-requests' },
+            ] },
           ] },
         ],
       },

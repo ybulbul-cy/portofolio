@@ -227,6 +227,7 @@ function block(b, ctx) {
     case 'callout': return `<aside class="b-callout${b.tone === 'blue' ? ' is-blue' : ''}">${b.title ? `<strong>${esc(b.title)}</strong>` : ''}${md(b.text, ctx)}</aside>`;
     case 'modules': return `<div class="b-modules">${b.items.map((m) => `<div class="module${m.status === 'planned' ? ' is-planned' : ''}${m.status === 'active' ? ' is-active' : ''}"><h4>${esc(m.name)}</h4><span class="chip">${esc(m.chip)}</span></div>`).join('')}</div>`;
     case 'related': return `<div class="b-related">${b.items.map((r) => `<a href="${attr(ctx.url(r.href))}"><span><span class="r-title">${esc(r.title)}</span><span class="r-text">${md(r.text, ctx)}</span></span>${ICON.right}</a>`).join('')}</div>`;
+    case 'links': return `<div class="lab-actions">${b.items.map((l, i) => btn(ctx.url(l.href), esc(l.label), { ghost: i > 0 })).join('')}</div>`;
     case 'download': return `<div class="b-download">${btn(ctx.url(b.href), esc(b.label), { extra: ' download' })}<span class="t-small">${esc(b.note)}</span></div>`;
     case 'films': return `<div class="b-films">${C.films.map((f) => filmCard(f)).join('')}</div>`;
     case 'specimen': return `<div class="b-specimen"><p class="sp-ar" dir="rtl" lang="ar"><span class="sp-big">الأقسام</span><span>السلة، المحفظة، طلباتي</span></p><p class="sp-latin">IBM Plex Sans Arabic <span>Aa 0123 ₪</span></p></div>`;
