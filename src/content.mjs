@@ -912,6 +912,12 @@ export const projects = [
           { title: 'What it taught me', blocks: [
             { t: 'p', text: `When a tool’s wrapper fails, look at what it wraps. \`artisan serve\` is a convenience around PHP’s own server; knowing that turned a dead end into a one-line fix.` },
           ] },
+          { title: 'The guide', blocks: [
+            { t: 'p', text: `The full step-by-step guide, from installing PHP to checking models with \`model:show\`, is on GitHub with screenshots taken on the phone.` },
+            { t: 'links', items: [
+              { label: 'Read the guide on GitHub', href: 'https://github.com/ybulbul-cy/laravel-on-android' },
+            ] },
+          ] },
         ],
       },
     ],
