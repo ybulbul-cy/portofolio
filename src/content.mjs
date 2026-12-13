@@ -819,15 +819,15 @@ export const projects = [
     area: 'engineering',
     type: 'Threat intelligence',
     year: '2026',
-    stamp: 'Concept',
+    stamp: 'Release 1.0.0',
     cover: 'metras',
-    summary: `An Arabic-first threat intelligence platform concept for the MENA region, aimed at what English-first tools miss: phishing in local dialects and impersonation of local organizations.`,
-    card: `An Arabic-first threat-intelligence concept for MENA: dialect phishing and local impersonation.`,
+    summary: `An Arabic-first defensive platform for the MENA region: it explains why an Arabic message looks like phishing or fraud, checks links, shares threat indicators between organizations and runs compliance self-assessments.`,
+    card: `Arabic phishing and fraud analysis, link checks, shared threat indicators and compliance self-assessment.`,
     meta: [
-      ['Role', 'Concept and technical design'],
+      ['Role', 'Requirements (SRS), architecture, review'],
       ['Timeline', '2026'],
-      ['Designed stack', 'FastAPI, PostgreSQL, AraBERT, Next.js, Docker Compose'],
-      ['Status', 'Concept'],
+      ['Stack', 'FastAPI services, PostgreSQL 16, Next.js, Docker Compose, Kubernetes'],
+      ['Status', 'Release 1.0.0, 44 of 48 requirements passing'],
     ],
     pages: [
       {
@@ -836,27 +836,31 @@ export const projects = [
         sections: [
           { title: 'The gap', blocks: [
             { t: 'lead', text: `Most threat-intelligence tooling is built around English. A lot of phishing in the MENA region isn’t.` },
-            { t: 'p', text: `It’s written in local Arabic dialects, and it impersonates local organizations people already trust. Metras — Arabic for *barricade* — is a concept for a platform that reads those threats in their own language.` },
+            { t: 'p', text: `It’s written in Arabic, often in local dialects, and it impersonates banks and agencies people already trust. Metras — Arabic for *barricade* — reads those messages in their own language and says why they look dangerous.` },
           ] },
-          { title: 'What it would do', blocks: [
+          { title: 'What it does', blocks: [
             { t: 'list', items: [
-              'Detect phishing written in Arabic dialects',
-              'Spot impersonation of local entities',
-              'Turn those findings into threat intelligence for defenders in the region',
+              'Analyses Arabic and English text and explains the risk: urgency, fear, authority, requests for codes',
+              'Checks links locally and against reputation sources, without ever calling a link “safe” when a source is missing',
+              'Lets organizations report and review indicators of compromise and share the verified ones',
+              'Runs compliance self-assessments with evidence uploads, scanned by ClamAV before they are stored',
             ] },
           ] },
-          { title: 'Technical design', wide: true, blocks: [
-            { t: 'diagram', id: 'metras-arch', caption: 'The designed services. Nothing here is deployed yet.' },
-            { t: 'defs', items: [
-              ['Data', 'A PostgreSQL schema.'],
-              ['API', 'A FastAPI backend.'],
-              ['Language', 'AraBERT-based NLP for Arabic text.'],
-              ['Front end', 'Next.js.'],
-              ['Environment', 'Docker Compose.'],
-            ] },
+          { title: 'What it looks like', wide: true, blocks: [
+            { t: 'figure', src: 'assets/img/metras/analysis-result-en.webp', w: 1280, h: 1141, alt: 'METRAS analysis screen: an Arabic SMS asking for a verification code is rated High risk, assessed as phishing, with each warning sign explained.', caption: 'An Arabic SMS rated high risk, with the reasons listed. Screenshots come from the CI browser run on synthetic data.' },
+            { t: 'figure', src: 'assets/img/metras/dashboard-ar.webp', w: 1280, h: 900, alt: 'The METRAS dashboard in Arabic, right-to-left, showing counters for analyses, indicators and assessments.', caption: 'The dashboard in Arabic, right to left.' },
+            { t: 'figure', src: 'assets/img/metras/compliance-en.webp', w: 1280, h: 900, alt: 'The METRAS compliance screen in English.', caption: 'Compliance self-assessment, on a synthetic demo catalogue.' },
           ] },
-          { title: 'Status', blocks: [
-            { t: 'p', text: `A concept with a technical design: the schema, the service layout and the development environment.` },
+          { title: 'Built and tested', blocks: [
+            { t: 'p', text: `Eight FastAPI services, each with its own PostgreSQL schema and roles, behind a gateway and a Next.js front end. Nothing ships with a default name, user or secret: setup generates them at random.` },
+            { t: 'p', text: `GitHub Actions runs all six jobs green: 462 backend tests, 25 front-end tests, a browser journey in Arabic and English, a supply-chain gate, and a deployment from a clean checkout with a TLS edge and ClamAV. It also deploys on Kubernetes (kind), reads 100,000 indicators at p95 16.7 ms and restores a backup in 3.67 s.` },
+          ] },
+          { title: 'Honest status', blocks: [
+            { t: 'callout', title: 'What isn’t done', text: `44 of 48 requirements pass. The Arabic text model is an experimental baseline trained on synthetic data and below its quality gate, so verdicts come from the rule engine and are marked partial. The compliance catalogue is a synthetic demo; the official NCA/NESA texts are not loaded.` },
+            { t: 'links', items: [
+              { label: 'Download v1.0.0', href: 'https://github.com/ybulbul-cy/metras-threat-intel/releases/tag/v1.0.0' },
+              { label: 'Source on GitHub', href: 'https://github.com/ybulbul-cy/metras-threat-intel' },
+            ] },
           ] },
         ],
       },
