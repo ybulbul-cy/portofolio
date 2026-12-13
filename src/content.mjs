@@ -1251,7 +1251,14 @@ export const academics = {
 export const lab = {
   intro: `Smaller builds, studies and exercises. Not everything deserves a case file, but all of it taught me something.`,
   entries: [
-    { ctx: 'Networking & sockets', title: 'TCP chat server and client', body: ['A chat server and client in Python over TCP, built and run on Windows.'], stack: 'Python, TCP sockets, Windows' },
+    { ctx: 'Networking & sockets → release 1.0.0', title: 'rawiya: a chat over TLS', body: [
+      'A terminal chat for one public room, client and server, over TCP with TLS and only the Python standard library. Each message is a length-prefixed frame, so split and merged reads are handled; the server stamps each message with the sender’s session name, so a client can’t claim to be someone else.',
+      'It defends itself: heartbeats drop silent clients, a token bucket slows floods, a slow reader is cut without holding up anyone else, and escape sequences from other users are never executed in your terminal. Logs record events, never message text.',
+      'Results: 203 tests passing, 50 TLS clients at p95 1.81 ms with all 60,000 messages delivered, and no leaked sockets after 100 reconnects. Linux only in this release.',
+    ], stack: 'Python, asyncio, TLS, pytest', links: [
+      { label: 'Download v1.0.0', href: 'https://github.com/ybulbul-cy/rawiya-tls-chat/releases/tag/v1.0.0' },
+      { label: 'Source on GitHub', href: 'https://github.com/ybulbul-cy/rawiya-tls-chat' },
+    ] },
     { ctx: 'Security study', title: 'One-way authentication', body: ['A study of subscriber authentication on MikroTik-based networks: when only the subscriber proves who it is, a rogue network can pretend to be the real one.', 'The defenses I mapped: mutual authentication (mutual TLS), challenge–response, and protection against replayed messages.'], stack: 'MikroTik, authentication protocols' },
     { ctx: 'University lab → release 1.0.0', title: 'Library system in Java', body: [
       'It began as a programming lab assignment. I took it further: a written SRS, then a local, single-operator library system — titles, copies, members, borrowing, returns, renewals, overdue and inventory reports, CSV export, and backup and restore that verifies itself.',
