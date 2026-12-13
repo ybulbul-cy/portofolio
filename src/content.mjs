@@ -417,6 +417,9 @@ export const projects = [
           ] },
           { title: 'The file', blocks: [
             { t: 'download', href: 'assets/files/enterprise-dual-stack-network.pkt', label: 'Download the .pkt file', note: 'Cisco Packet Tracer file, about 270 KB.' },
+            { t: 'links', items: [
+              { label: 'Files and docs on GitHub', href: 'https://github.com/ybulbul-cy/enterprise-dual-stack-network' },
+            ] },
           ] },
         ],
       },
