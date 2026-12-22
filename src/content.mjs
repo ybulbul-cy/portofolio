@@ -275,7 +275,7 @@ export const projects = [
       ['Timeline', 'Late 2026'],
       ['Stack', 'Laravel 13, PHP 8.3, SQLite and MySQL schema'],
       ['Status', 'Working build, 81 automated tests passing'],
-      ['Context', 'Course project, Web Application Development with Laravel'],
+      ['Context', 'Personal project'],
     ],
     pages: [
       {
@@ -287,7 +287,7 @@ export const projects = [
             { t: 'p', text: `By storing configurations over time and analyzing them again, it can answer the questions that come up after an incident: when did this exposure first appear, which change introduced it, which devices does it affect — and could it have been caught before it went live?` },
           ] },
           { title: 'Where it fits', blocks: [
-            { t: 'p', text: `It shares a family name with [NETRIX](@work/netrix/), the configuration platform I contribute to, but it asks a different question. NETRIX is about managing configuration; CHRONOS is about how a network’s security posture changes over time. It’s also my project for the Laravel course.` },
+            { t: 'p', text: `It shares a family name with [NETRIX](@work/netrix/), the configuration platform I contribute to, but it asks a different question. NETRIX is about managing configuration; CHRONOS is about how a network’s security posture changes over time. It’s a personal project, built on my own time.` },
           ] },
           { title: 'What it does', blocks: [
             { t: 'list', items: [
@@ -1214,7 +1214,7 @@ export const board = {
   edges: [
     ['cashier', 'lacasa'], ['cashier', 'shelves'], ['asil', 'lacasa'],
     ['ccna', 'dual'], ['ccna', 'netrix'], ['netrix', 'chronos'],
-    ['laravel', 'chronos'], ['laravel', 'lacasa'], ['laravel', 'android'], ['linux', 'android'],
+    ['laravel', 'lacasa'], ['laravel', 'android'], ['linux', 'android'],
     ['java', 'aerion'],
     ['breaches', 'films'], ['breaches', 'sqli'], ['breaches', 'metras'],
   ],
@@ -1286,7 +1286,7 @@ export const academics = {
     ['COMP 2101', 'Programming 1 — Lab', 'Java lab work'],
     ['COMP 2113', 'Introduction to Database — Lab', 'Relational databases and SQL'],
     ['—', 'Digital Design', 'Digital logic and design'],
-    ['—', 'Web Application Development with Laravel', 'Course project: NETRIX CHRONOS'],
+    ['—', 'Web Application Development with Laravel', 'Building web applications with Laravel'],
     ['UNIB 1302', 'English Language', 'University requirement'],
   ],
   teaserCodes: ['COMP 2311', 'COMP 2113', 'ISSE 1201', 'MATH 1303', 'PHYS 1301'],
@@ -1296,7 +1296,6 @@ export const academics = {
     'Calculus and engineering physics', 'Software engineering and requirements documentation',
   ],
   work: [
-    { title: 'NETRIX CHRONOS', text: 'My project for the Laravel course: a network security time machine, starting from a full SRS.', href: '@work/netrix-chronos/' },
     { title: 'Library system in Java', text: 'Started as a lab assignment, rebuilt as a tested 1.0.0 release: Java 21, JDBC and SQLite, 126 tests.', href: 'https://github.com/ybulbul-cy/java-library-system' },
     { title: 'Oracle Database labs', text: 'Experiments with Oracle SQLcl and administering the HR user in Oracle Database.' },
     { title: 'Exercises in Java, C and Python', text: 'Prime-number checks, sums and averages, grade classification, multiplication tables and flowcharts.' },
