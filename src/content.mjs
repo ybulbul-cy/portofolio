@@ -266,14 +266,15 @@ export const projects = [
     area: 'networking',
     type: 'Network security',
     year: '2026',
-    stamp: 'In development',
+    stamp: 'Working',
     cover: 'chronos',
     summary: `A security time machine for networks: when a risk appeared, which change caused it, what it touched — and how to stop it before it ships.`,
     card: `A network security time machine in Laravel: find when a risk appeared and which change caused it.`,
     meta: [
-      ['Role', 'Product definition, author of the SRS, architecture direction'],
-      ['Timeline', 'Late 2026, ongoing'],
-      ['Stack', 'Laravel (PHP)'],
+      ['Role', 'Product definition, SRS, design and build'],
+      ['Timeline', 'Late 2026'],
+      ['Stack', 'Laravel 13, PHP 8.3, SQLite and MySQL schema'],
+      ['Status', 'Working build, 81 automated tests passing'],
       ['Context', 'Course project, Web Application Development with Laravel'],
     ],
     pages: [
@@ -304,10 +305,17 @@ export const projects = [
             ] },
           ] },
           { title: 'My role', blocks: [
-            { t: 'p', text: `I defined the product and wrote the full Software Requirements Specification, version 1.0.0, and set the target: one complete, integrated build rather than a demo of a few screens.` },
+            { t: 'p', text: `I defined the product and wrote the full Software Requirements Specification, version 1.0.0, and set the target: one complete, integrated build rather than a demo of a few screens. The build now follows that specification from inventory to report.` },
           ] },
           { title: 'Status', blocks: [
-            { t: 'callout', title: 'Honest status', text: `The requirements are complete (SRS 1.0.0). The build is in progress, so this case file describes the design — not test results.` },
+            { t: 'callout', title: 'Honest status', text: `The full pipeline is built and working. 81 automated tests pass (37 unit, 44 feature), and a live run loaded every page. The code is in a private repository. The schema is written for MySQL as well, but it has only been tested on SQLite so far.` },
+          ] },
+          { title: 'Read the details', blocks: [
+            { t: 'related', items: [
+              { href: '@work/netrix-chronos/model/', title: 'How it works', text: 'The pipeline, the timeline and the change review.' },
+              { href: '@work/netrix-chronos/security/', title: 'Security & testing', text: 'Roles, the audit trail and what the tests cover.' },
+              { href: '@work/netrix-chronos/requirements/', title: 'Requirements', text: 'The SRS the build follows.' },
+            ] },
           ] },
         ],
       },
@@ -324,7 +332,8 @@ export const projects = [
               ['Diff', 'What changed between two points.'],
               ['Reachability', 'Who can reach what, at each point.'],
               ['Policy check', 'Which rules a state violates.'],
-              ['Risk', 'Which change introduced the problem.'],
+              ['Origin', 'The first snapshot where a violation appears, and the line that caused it.'],
+              ['Risk', 'How serious each finding and each proposed change is.'],
               ['Simulate', 'Test a proposed change before approval.'],
               ['Report', 'Remediation, reports and a decision trail.'],
             ] },
@@ -335,9 +344,54 @@ export const projects = [
           { title: 'An example question', blocks: [
             { t: 'p', text: `Say a server suddenly becomes reachable from a network segment that should never see it. CHRONOS walks back through the snapshots to the first one where that path exists, shows the configuration diff that opened it, lists the devices on the path and flags the policy it breaks.` },
             { t: 'p', text: `The same analysis can run on a proposed change before approval — so the path is caught in review instead of in an incident.` },
+            { t: 'p', text: `The demo data does exactly this. A network of eight devices is captured in six snapshots. From the fourth one, a guest segment can reach the database segment on port 5432, and CHRONOS points to the single firewall rule that opened it.` },
+          ] },
+          { title: 'The change review', blocks: [
+            { t: 'list', items: [
+              'An engineer drafts a change, and CHRONOS simulates it against every active policy.',
+              'A change that would break a policy cannot be submitted.',
+              'The person who proposed a change can never approve it.',
+              'High and critical risk changes need a written justification to approve.',
+              'If the network moves on after the simulation, the change must be simulated again.',
+              'Applying a change checks that the device has not changed since the review, then captures a new snapshot.',
+            ] },
+          ] },
+          { title: 'A small configuration language', blocks: [
+            { t: 'p', text: `Device configurations are written in a compact, vendor neutral format: interfaces bound to segments, listening services, and ordered filter rules that permit or deny traffic by protocol, source, destination and port. Reachability follows the first matching rule, the way real access lists do, and leans towards reporting a path when in doubt.` },
           ] },
           { title: 'Accountability', blocks: [
             { t: 'p', text: `Every decision is recorded: who proposed a change, who approved it, and what the analysis said at the time. When something goes wrong, the history explains it.` },
+          ] },
+        ],
+      },
+      {
+        slug: 'security',
+        nav: 'Security & testing',
+        title: 'Security & testing',
+        intro: `A security tool has to be careful with itself first.`,
+        sections: [
+          { title: 'Who can do what', blocks: [
+            { t: 'defs', items: [
+              ['Observer', 'Reads the inventory, timeline, findings and reports.'],
+              ['Engineer', 'Edits the inventory, captures snapshots, proposes and applies changes.'],
+              ['Approver', 'Approves or rejects changes and checks the audit trail.'],
+              ['Custodian', 'Manages operators and policies, and can do all of the above.'],
+            ] },
+          ] },
+          { title: 'Protecting the tool', blocks: [
+            { t: 'list', items: [
+              'The console lives on a random path set at install time. Every other address returns 404.',
+              'Accounts get random handles and long random passwords, and must change the password on first sign in.',
+              'Sign in is rate limited and gives the same answer for a wrong password and an unknown account.',
+              'Strong password rules, CSRF protection, strict security headers and a content security policy with no inline code.',
+              'Exported CSV reports are protected against spreadsheet formula injection, and every export carries a checksum.',
+            ] },
+          ] },
+          { title: 'The audit trail', blocks: [
+            { t: 'p', text: `Every sign in, change, decision and export is written to a trail where each entry carries the hash of the one before it. The trail is append only: the application refuses to edit or delete entries, and so do triggers in the database. A built in check walks the chain and reports the first entry that does not match.` },
+          ] },
+          { title: 'What the tests cover', blocks: [
+            { t: 'p', text: `81 automated tests with PHPUnit, 37 for the analysis engine and 44 for the application. They render every page for every role, test each permission, follow a full change from draft to applied snapshot, check that the exposure in the demo data is traced to the right line, and tamper with the trail to make sure the check catches it.` },
           ] },
         ],
       },

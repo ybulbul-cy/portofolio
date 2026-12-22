@@ -64,7 +64,7 @@
 <header class="case-hero no-cover" data-header-theme="dark">
   <div class="wrap">
     <nav class="crumbs js-fade" aria-label="Breadcrumb"><a href="../../../">Portfolio</a><span class="sep">/</span><a href="../../../work/">Work</a><span class="sep">/</span><a href="../../../work/netrix-chronos/">NETRIX CHRONOS</a></nav>
-    <div class="case-top"><div><p class="case-sub js-fade"><a class="link" href="../../../work/netrix-chronos/">NETRIX CHRONOS</a></p><h1 class="case-title display"><span class="reveal-line" style="--i:0"><span>How it works</span></span></h1></div><div><span class="stamp" aria-label="Status: In development">In development</span></div></div>
+    <div class="case-top"><div><p class="case-sub js-fade"><a class="link" href="../../../work/netrix-chronos/">NETRIX CHRONOS</a></p><h1 class="case-title display"><span class="reveal-line" style="--i:0"><span>How it works</span></span></h1></div><div><span class="stamp" aria-label="Status: Working">Working</span></div></div>
        <p class="case-summary js-fade" style="--i:2">CHRONOS treats a network as something that changes over time, and every change as evidence.</p>
     
   </div>
@@ -72,7 +72,7 @@
 <div class="case-body"><div class="wrap">
 <section class="case-sec is-wide">
     <h2 class="case-sec-title display" data-reveal><span class="reveal-line"><span>The pipeline</span></span></h2>
-    <div class="case-sec-body prose"><ol class="b-steps" data-reveal><li style="--i:0"><span class="s-title">Inventory</span><span class="s-text">Devices and the links between them.</span></li><li style="--i:1"><span class="s-title">Snapshots</span><span class="s-text">Configurations captured over time.</span></li><li style="--i:2"><span class="s-title">Diff</span><span class="s-text">What changed between two points.</span></li><li style="--i:3"><span class="s-title">Reachability</span><span class="s-text">Who can reach what, at each point.</span></li><li style="--i:4"><span class="s-title">Policy check</span><span class="s-text">Which rules a state violates.</span></li><li style="--i:5"><span class="s-title">Risk</span><span class="s-text">Which change introduced the problem.</span></li><li style="--i:6"><span class="s-title">Simulate</span><span class="s-text">Test a proposed change before approval.</span></li><li style="--i:7"><span class="s-title">Report</span><span class="s-text">Remediation, reports and a decision trail.</span></li></ol></div>
+    <div class="case-sec-body prose"><ol class="b-steps" data-reveal><li style="--i:0"><span class="s-title">Inventory</span><span class="s-text">Devices and the links between them.</span></li><li style="--i:1"><span class="s-title">Snapshots</span><span class="s-text">Configurations captured over time.</span></li><li style="--i:2"><span class="s-title">Diff</span><span class="s-text">What changed between two points.</span></li><li style="--i:3"><span class="s-title">Reachability</span><span class="s-text">Who can reach what, at each point.</span></li><li style="--i:4"><span class="s-title">Policy check</span><span class="s-text">Which rules a state violates.</span></li><li style="--i:5"><span class="s-title">Origin</span><span class="s-text">The first snapshot where a violation appears, and the line that caused it.</span></li><li style="--i:6"><span class="s-title">Risk</span><span class="s-text">How serious each finding and each proposed change is.</span></li><li style="--i:7"><span class="s-title">Simulate</span><span class="s-text">Test a proposed change before approval.</span></li><li style="--i:8"><span class="s-title">Report</span><span class="s-text">Remediation, reports and a decision trail.</span></li></ol></div>
   </section>
 <section class="case-sec is-wide">
     <h2 class="case-sec-title display" data-reveal><span class="reveal-line"><span>Seeing it on a timeline</span></span></h2>
@@ -120,7 +120,16 @@
 <section class="case-sec">
     <h2 class="case-sec-title display" data-reveal><span class="reveal-line"><span>An example question</span></span></h2>
     <div class="case-sec-body prose"><p class="b-p">Say a server suddenly becomes reachable from a network segment that should never see it. CHRONOS walks back through the snapshots to the first one where that path exists, shows the configuration diff that opened it, lists the devices on the path and flags the policy it breaks.</p>
-<p class="b-p">The same analysis can run on a proposed change before approval — so the path is caught in review instead of in an incident.</p></div>
+<p class="b-p">The same analysis can run on a proposed change before approval — so the path is caught in review instead of in an incident.</p>
+<p class="b-p">The demo data does exactly this. A network of eight devices is captured in six snapshots. From the fourth one, a guest segment can reach the database segment on port 5432, and CHRONOS points to the single firewall rule that opened it.</p></div>
+  </section>
+<section class="case-sec">
+    <h2 class="case-sec-title display" data-reveal><span class="reveal-line"><span>The change review</span></span></h2>
+    <div class="case-sec-body prose"><ul class="b-list"><li>An engineer drafts a change, and CHRONOS simulates it against every active policy.</li><li>A change that would break a policy cannot be submitted.</li><li>The person who proposed a change can never approve it.</li><li>High and critical risk changes need a written justification to approve.</li><li>If the network moves on after the simulation, the change must be simulated again.</li><li>Applying a change checks that the device has not changed since the review, then captures a new snapshot.</li></ul></div>
+  </section>
+<section class="case-sec">
+    <h2 class="case-sec-title display" data-reveal><span class="reveal-line"><span>A small configuration language</span></span></h2>
+    <div class="case-sec-body prose"><p class="b-p">Device configurations are written in a compact, vendor neutral format: interfaces bound to segments, listening services, and ordered filter rules that permit or deny traffic by protocol, source, destination and port. Reachability follows the first matching rule, the way real access lists do, and leans towards reporting a path when in doubt.</p></div>
   </section>
 <section class="case-sec">
     <h2 class="case-sec-title display" data-reveal><span class="reveal-line"><span>Accountability</span></span></h2>
@@ -128,7 +137,7 @@
   </section>
 </div></div>
 <section class="case-next" aria-label="Keep reading"><div class="wrap case-next-grid">
-  <a class="next-link" href="../../../work/netrix-chronos/requirements/"><span class="k">Next in NETRIX CHRONOS</span><span class="t display"><span>Requirements</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+  <a class="next-link" href="../../../work/netrix-chronos/security/"><span class="k">Next in NETRIX CHRONOS</span><span class="t display"><span>Security &amp; testing</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
   <a class="btn btn-ghost" href="../../../"><span>Back to portfolio</span><span class="btn-arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
 </div></section>
 </main>
@@ -157,6 +166,6 @@
   <div class="wrap"><p class="foot-mark display" aria-hidden="true">Yahia Bulbul</p></div>
   <div class="wrap"><div class="foot-base"><span>© <span data-year>2026</span> Yahia Bulbul. Gaza, Palestine.</span><span><a href="../../../colophon/">How this site is made</a></span></div></div>
 </footer>
-<nav class="dock" aria-label="NETRIX CHRONOS pages"><div class="dock-inner"><a class="dock-home" href="../../../"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M14 8H3M7 4L3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Portfolio</span></a><span class="dock-sep" aria-hidden="true"></span><a href="../../../work/netrix-chronos/">Overview</a><a href="../../../work/netrix-chronos/model/" aria-current="page">How it works</a><a href="../../../work/netrix-chronos/requirements/">Requirements</a></div></nav>
+<nav class="dock" aria-label="NETRIX CHRONOS pages"><div class="dock-inner"><a class="dock-home" href="../../../"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M14 8H3M7 4L3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Portfolio</span></a><span class="dock-sep" aria-hidden="true"></span><a href="../../../work/netrix-chronos/">Overview</a><a href="../../../work/netrix-chronos/model/" aria-current="page">How it works</a><a href="../../../work/netrix-chronos/security/">Security &amp; testing</a><a href="../../../work/netrix-chronos/requirements/">Requirements</a></div></nav>
 </body>
 </html>
